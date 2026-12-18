@@ -117,6 +117,32 @@ tfoot td{font-weight:800;background:var(--lock)}
 .chart{width:100%;height:auto;display:block}
 #o-live{position:sticky;top:64px;z-index:3}#o-live .hero{padding:10px 16px;margin-bottom:10px;box-shadow:0 4px 14px rgba(0,0,0,.2)}#o-live .hero .v{font-size:28px}#o-live .hero .row{font-size:14px}
 .hide{display:none!important}
+.logo{width:58px;height:41px;flex:none;color:#fff}
+.negbox{background:#C62828!important;color:#fff!important;border-radius:10px;padding:2px 10px;display:inline-block}
+:root[data-tema=contraste] .negbox{background:#A00000!important}
+.hero.neg{background:#C62828;color:#fff}:root[data-tema=contraste] .hero.neg{background:#A00000}
+.fsel{border:2px solid var(--line);border-radius:16px;padding:12px;margin-bottom:12px;background:var(--card);border-left:10px solid var(--fc)}
+.fsel.on{border-color:var(--pri);border-left-color:var(--fc);box-shadow:0 0 0 1px var(--pri)}
+.fsel .hd{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+.tg{display:flex;align-items:center;gap:10px;border:0;background:none;padding:4px 0;font-weight:800;font-size:17px;text-align:start;flex:1;min-height:44px}
+.tg .bx{width:28px;height:28px;border-radius:8px;border:2px solid var(--pri);display:grid;place-items:center;flex:none;color:#fff;font-size:18px;line-height:1}
+.tg[aria-pressed=true] .bx{background:var(--pri)}
+.opts{display:flex;flex-wrap:wrap;gap:8px;margin:10px 0 6px}
+.opt{border:2px solid var(--line);background:var(--card);border-radius:999px;min-height:44px;min-width:64px;padding:0 14px;font-weight:800;color:var(--mut)}
+.opt[aria-pressed=true]{background:var(--pri);border-color:var(--pri);color:#fff}
+.opt[aria-pressed=true]::before{content:'✓ '}
+.fsel.off .opts,.fsel.off .man{opacity:.55}
+.tot{font-weight:800;white-space:nowrap}
+.escala{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:6px;margin:12px 0}
+.escala div{border-radius:10px;padding:8px 4px;overflow-wrap:anywhere;hyphens:auto;text-align:center;font-weight:800;font-size:13px;line-height:1.2;color:#fff;opacity:.35;border:3px solid transparent}
+.escala div.on{opacity:1;border-color:var(--ink);transform:scale(1.04)}
+.dg0{background:#2E7D32}.dg1{background:#9E9D24}.dg2{background:#EF6C00}.dg3{background:#C62828}
+.res{border-radius:18px;padding:16px 18px;color:#fff;margin-bottom:12px}
+.res .n{font-size:clamp(22px,6vw,30px);font-weight:800;line-height:1.1}
+.pbar{display:flex;height:26px;border-radius:10px;overflow:hidden;margin:8px 0;background:var(--lock)}
+.pbar span{display:block;height:100%}
+.ref p{margin:0 0 8px}
+.qd td,.qd th{white-space:normal;text-align:center}.qd td:first-child,.qd th:first-child{text-align:start}
 @media(max-width:600px){table{font-size:13px}.g2.k{grid-template-columns:minmax(0,1fr)}.tile .v{font-size:24px}}
 @media(prefers-reduced-motion:no-preference){.sheet>div{animation:up .18s ease-out}@keyframes up{from{transform:translateY(40px);opacity:.5}}}
 </style>
@@ -144,7 +170,7 @@ tfoot td{font-weight:800;background:var(--lock)}
   <symbol id="i-copy" viewBox="0 0 24 24"><rect x="8" y="8" width="12" height="12" rx="2"/><path d="M16 8V6a2 2 0 0 0-2-2H6a2 2 0 0 0-2 2v8a2 2 0 0 0 2 2h2"/></symbol>
   <symbol id="i-down" viewBox="0 0 24 24"><path d="M12 4v11M7 10l5 5 5-5M5 20h14"/></symbol>
   <symbol id="i-trash" viewBox="0 0 24 24"><path d="M4 7h16M10 11v6M14 11v6M6 7l1 13h10l1-13M9 7V4h6v3"/></symbol>
-  <symbol id="i-logo" viewBox="0 0 48 48"><circle cx="24" cy="24" r="24" fill="#1060AA"/><path d="M6 11c0 6.5 4 11 11 11.5L18 18c-5 0-8.5-2.5-12-7zM42 11c0 6.5-4 11-11 11.5L30 18c5 0 8.5-2.5 12-7z" fill="#fff"/><path d="M16.5 17h15l-1.6 15.5c-.5 4.3-3 7-5.9 7s-5.4-2.7-5.9-7z" fill="#fff"/><path d="M16.8 20.5 11 23l5.9 1.6zM31.2 20.5 37 23l-5.9 1.6z" fill="#BBDEFB"/><circle cx="20.6" cy="25.5" r="1.5" fill="#1060AA"/><circle cx="27.4" cy="25.5" r="1.5" fill="#1060AA"/><rect x="20" y="33" width="8" height="3.2" rx="1.6" fill="#1060AA"/></symbol>
+  <symbol id="i-nelore" viewBox="6 2 88 62"><g fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 15.5C25 15.5 27.5 14.5 29.5 12.5C31.5 7 36.5 4.5 40.5 7C43 9 44 13 47.5 15C58 16.5 71 15.8 81 16C85.5 16.2 88.5 18 89.5 21"/><path d="M89.5 21C91.2 29 91.6 38 91 47"/><path d="M91 47C89.6 49 89.9 52 91 53.5C92.2 52 92.4 49 91 47Z" fill="currentColor"/><path d="M89.3 23C89.8 30 88.5 35 86 39C85.2 42 85 47 85.3 50L85.8 61.5L83.4 61.5L83 50C82.6 47.5 81.6 46 79 44"/><path d="M79 44C70 47.5 56 47.5 47 44.5"/><path d="M47 44.5C46 47 46 49 46 51L46.3 61.5L43.9 61.5L43.6 51C43.3 49 42 47 40.6 45.6"/><path d="M40.6 45.6C37.5 46.2 34.5 45.6 32.5 43.6C30.5 42.4 28.2 42.2 26.5 40C24.6 38 22.3 37.6 20.6 35C19.8 33.6 18.8 32.2 17.6 31.2"/><path d="M22 15.5C19 17 16.5 20 14.5 24C13 27 11 29.5 9.6 31.4C8.6 33 9.4 35 11.6 35C13.8 35 16 33 17.6 31.2"/><path d="M21.2 19.2C24.8 19 28.6 20.8 31.4 23.8C27.6 23.8 24 22.6 21.4 21"/><path d="M22.4 15.4C22 12.6 23.4 10.4 26 9.6"/><path d="M50.5 45.6L50.2 61.5M77 45.5L76.6 61.5"/><circle cx="16.6" cy="23" r=".8" fill="currentColor" stroke="none"/></g></symbol>
  </defs>
 </svg>
 <header class="top" id="top"></header>
@@ -170,6 +196,68 @@ tfoot td{font-weight:800;background:var(--lock)}
   var NOMES_FASES = ['Recria 1 (Seca)', 'Recria 2 (Águas)', 'Recria 3 (Pré-terminação)', 'Terminação'];
   var QUALIDADES = ['Ruim', 'Médio', 'Médio alto', 'Excelente'];
   var ESTRATEGIAS = ['Mineral aditivado', 'Mineral proteinado', 'Proteico-energético 0,3% P.V.', 'Proteico-energético 0,5% P.V.'];
+  // Categorias animais (aba Animais). "sexo" é o padrão sugerido ao escolher a categoria (null = não muda).
+  var CATEGORIAS = [
+    { nome: 'Bezerro desmamado', sexo: null },
+    { nome: 'Garrote', sexo: 'M' },
+    { nome: 'Novilha', sexo: 'F' },
+    { nome: 'Boi magro', sexo: 'M' },
+    { nome: 'Vaca magra', sexo: 'F' }
+  ];
+  var CAT_ANTIGAS = { 'bezerro(a)': 'Bezerro desmamado', 'bezerro': 'Bezerro desmamado', 'bezerra': 'Bezerro desmamado',
+    'bezerro desmamado': 'Bezerro desmamado', 'garrote': 'Garrote', 'novilha': 'Novilha', 'boi magro': 'Boi magro',
+    'boi': 'Boi magro', 'vaca': 'Vaca magra', 'vaca magra': 'Vaca magra' };
+  // Lotes antigos guardavam a categoria como texto livre; converte para uma das 5 opções quando reconhecida.
+  function normalizarCategoria(c) {
+    var t = String(c == null ? '' : c).trim();
+    return CAT_ANTIGAS[t.toLowerCase()] || t;
+  }
+  // Durações (dias) oferecidas na seleção rápida de cada fase. Várias opções marcadas são somadas.
+  var OPCOES_DIAS = [30, 60, 90, 120, 150, 180];
+  function faseAtiva(f) { return !!f && f.ativa !== false; }
+  function diasFase(f) { return faseAtiva(f) ? Math.max(0, Math.round(num(f.dias))) : 0; }
+
+  /* Qualidade do pasto: limites do quadro "Limites mínimos e máximos de cada classe"
+     (capítulo "Diagnóstico e monitoramento de pastagens no bioma Mata Atlântica", Embrapa, 2026),
+     conforme o quadro fornecido pelo usuário. Classe 0 = ausente (não degradado) … 3 = forte.
+     Nos limites intermediários que o quadro repete em duas classes (ex.: 20 em "10–20" e "20–30"),
+     o valor exato fica na classe de menor degradação, exceto onde o quadro diz "≤" ou "≥"
+     para a classe forte (desejáveis ≤ 40; soma ≥ 60). Essa leitura dos limites está pendente de validação técnica. */
+  var NIVEIS_DEGRADACAO = ['NÃO DEGRADADO', 'DEGRADAÇÃO LEVE', 'DEGRADAÇÃO MODERADA', 'DEGRADAÇÃO FORTE'];
+  var CLASSES_QUADRO = ['Ausente', 'Baixa', 'Moderado', 'Forte'];
+  var LIMITES_DEGRADACAO = {
+    solo:      { rotulo: 'Solo descoberto (%)',      faixas: ['≤ 10', '(10 – 20)', '(20 – 30)', '(> 30)'] },
+    indes:     { rotulo: 'Plantas indesejáveis (%)', faixas: ['≤ 10', '(10 – 20)', '(20 – 30)', '(> 30)'] },
+    desej:     { rotulo: 'Plantas desejáveis (%)',   faixas: ['≥ 80', '(60 – 80)', '(40 – 60)', '(≤ 40)'] },
+    unificado: { rotulo: 'Solo descoberto (%) + Plantas indesejáveis (%)', faixas: ['≤ 20', '(20 – 40)', '(40 – 60)', '(≥ 60)'] }
+  };
+  function classeCrescente(v, a, b, c, fFechado) { // maior valor = mais degradado
+    if (v <= a) return 0; if (v <= b) return 1;
+    if (fFechado ? v < c : v <= c) return 2; return 3;
+  }
+  function classificarPasto(desej, indes, solo) {
+    var d = +desej, i = +indes, s = +solo, erros = [];
+    var vals = [['Plantas desejáveis', desej], ['Plantas indesejáveis', indes], ['Solo descoberto', solo]];
+    vals.forEach(function (x) {
+      var v = x[1];
+      if (v === '' || v === null || v === undefined || !isFinite(+v)) erros.push(x[0] + ': informe um número.');
+      else if (+v < 0) erros.push(x[0] + ': não pode ser negativo.');
+      else if (+v > 100) erros.push(x[0] + ': não pode passar de 100 %.');
+    });
+    var soma = d + i + s;
+    if (!erros.length && Math.abs(soma - 100) > 0.05) erros.push('A soma dos três indicadores deve ser 100 % (agora: ' + (Math.round(soma * 10) / 10).toString().replace('.', ',') + ' %).');
+    if (erros.length) return { valido: false, erros: erros, soma: soma };
+    var por = {
+      solo: classeCrescente(s, 10, 20, 30, false),
+      indes: classeCrescente(i, 10, 20, 30, false),
+      desej: d >= 80 ? 0 : d >= 60 ? 1 : d > 40 ? 2 : 3,
+      unificado: classeCrescente(s + i, 20, 40, 60, true)
+    };
+    var pior = Math.max(por.solo, por.indes, por.desej);
+    return { valido: true, erros: [], soma: soma, classe: por.unificado, nivel: NIVEIS_DEGRADACAO[por.unificado],
+      porIndicador: por, piorIndicador: pior, desej: d, indes: i, solo: s };
+  }
+
   var CONSUMO_ESTRATEGIA = [null, null, 0.3, 0.5];
   var TABELA_PASTO = [
     [0.400, 0.483, 0.539, 0.712],
@@ -181,7 +269,7 @@ tfoot td{font-weight:800;background:var(--lock)}
   function loteExemplo() {
     return {
       nome: 'Lote exemplo – Garrotes 160 cab',
-      sexo: 'M', categoria: 'garrote', nAnimais: 160, pesoInicialKg: 210,
+      sexo: 'M', categoria: 'Garrote', nAnimais: 160, pesoInicialKg: 210,
       dataInicial: '2024-05-01', dataFinal: '2025-12-02', areaHa: 10,
       precoArrobaEntrada: 320, precoArrobaSaida: 300, custoTerraHaMes: 31.3,
       sanitarioCab: 10, maoObraDia: 20,
@@ -215,7 +303,7 @@ tfoot td{font-weight:800;background:var(--lock)}
     r.periodoMeses = r.periodoDias / 30;                                 // H9
 
     var fases = L.fases.map(function (f) {
-      return { dias: Math.max(0, Math.round(num(f.dias))), cpv: num(f.consumoPctPV), gmd: num(f.gmd), custo: num(f.custoSupKg) };
+      return { ativa: faseAtiva(f), dias: diasFase(f), cpv: num(f.consumoPctPV), gmd: num(f.gmd), custo: num(f.custoSupKg) };
     });
     var N = fases.reduce(function (s, f) { return s + f.dias; }, 0);
     r.diasFases = N;
@@ -247,7 +335,7 @@ tfoot td{font-weight:800;background:var(--lock)}
       var ganho = ultimo - (pI + acumGanho);                             // H13...
       acumGanho += ganho; pesoRef = ultimo;
       return {
-        nome: NOMES_FASES[k], dias: f.dias, inicio: pf.inicio, fim: pf.fim,
+        nome: NOMES_FASES[k], ativa: f.ativa, dias: f.dias, inicio: pf.inicio, fim: pf.fim,
         consSupCab: pf.consCab, consSupLote: pf.consLote,                // E12.., H12..
         ganho: ganho, pesoFinal: ultimo, gmd: f.gmd,
         custoSup: f.custo * pf.consLote                                  // K13..
@@ -279,8 +367,9 @@ tfoot td{font-weight:800;background:var(--lock)}
 
   function faseDoDia(L, dia) {
     var acc = 0;
-    for (var k = 0; k < L.fases.length; k++) { acc += Math.round(num(L.fases[k].dias)); if (dia <= acc) return k; }
-    return L.fases.length - 1;
+    var ult = L.fases.length - 1;
+    for (var k = 0; k < L.fases.length; k++) { if (!diasFase(L.fases[k])) continue; ult = k; acc += diasFase(L.fases[k]); if (dia <= acc) return k; }
+    return ult;
   }
 
   function validar(L, r) {
@@ -291,7 +380,9 @@ tfoot td{font-weight:800;background:var(--lock)}
     ['nAnimais', 'pesoInicialKg', 'areaHa', 'precoArrobaEntrada', 'precoArrobaSaida', 'custoTerraHaMes', 'sanitarioCab', 'maoObraDia'].forEach(function (c) {
       if (num(L[c]) < 0) err.push('Valores negativos não são permitidos.');
     });
+    if (!L.fases.some(faseAtiva)) err.push('Selecione pelo menos uma fase de produção.');
     L.fases.forEach(function (f, k) {
+      if (!faseAtiva(f)) return;
       if (num(f.consumoPctPV) < 0 || num(f.gmd) < 0 || num(f.custoSupKg) < 0 || num(f.dias) < 0) err.push('Valores negativos não são permitidos.');
       if (num(f.consumoPctPV) > 3) av.push('Período ' + (k + 1) + ': consumo acima de 3% do peso vivo.');
       if (num(f.gmd) > 2) av.push('Período ' + (k + 1) + ': GMD acima de 2 kg/dia.');
@@ -344,7 +435,9 @@ tfoot td{font-weight:800;background:var(--lock)}
 
   return {
     ARROBA: ARROBA, NOMES_FASES: NOMES_FASES, QUALIDADES: QUALIDADES, ESTRATEGIAS: ESTRATEGIAS,
-    CONSUMO_ESTRATEGIA: CONSUMO_ESTRATEGIA, TABELA_PASTO: TABELA_PASTO,
+    CONSUMO_ESTRATEGIA: CONSUMO_ESTRATEGIA, CATEGORIAS: CATEGORIAS, normalizarCategoria: normalizarCategoria,
+    OPCOES_DIAS: OPCOES_DIAS, faseAtiva: faseAtiva, diasFase: diasFase,
+    NIVEIS_DEGRADACAO: NIVEIS_DEGRADACAO, CLASSES_QUADRO: CLASSES_QUADRO, LIMITES_DEGRADACAO: LIMITES_DEGRADACAO, classificarPasto: classificarPasto, TABELA_PASTO: TABELA_PASTO,
     loteExemplo: loteExemplo, calcular: calcular, validar: validar, faseDoDia: faseDoDia,
     calcularPesagens: calcularPesagens, statusGmd: statusGmd, parseData: parseData, diasEntre: diasEntre
   };
@@ -359,7 +452,9 @@ const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt
 const ok = n => typeof n === 'number' && isFinite(n);
 const nf = {};
 const fmt = (n, d = 2) => ok(n) ? (nf[d] ||= new Intl.NumberFormat('pt-BR', {minimumFractionDigits: d, maximumFractionDigits: d})).format(n) : '—';
-const brl = n => ok(n) ? (n < 0 ? '−' : '') + 'R$\u00a0' + fmt(Math.abs(n), 2) : '—';
+const brl = n => ok(n) ? (n < 0 && Math.abs(n) >= 0.005 ? '-' : '') + 'R$\u00a0' + fmt(Math.abs(n), 2) : '—';
+// Resultado líquido do lote: negativo = sinal de menos, letras brancas, fundo vermelho; positivo mantém o azul.
+const resLiq = (n, posCls = 'pos') => ok(n) && n < 0 ? `<span class="negbox">${brl(n)}</span>` : `<span class="${posCls}">${brl(n)}</span>`;
 const pct = (n, d = 2) => ok(n) ? fmt(n, d) + ' %' : '—';
 const dBR = s => s && /^\d{4}-\d{2}-\d{2}$/.test(s) ? s.split('-').reverse().join('/') : '—';
 const parseNum = s => { s = String(s).trim().replace(/\s/g, ''); if (s === '') return NaN; if (s.includes(',')) s = s.replace(/\./g, '').replace(',', '.'); return +s; };
@@ -370,7 +465,8 @@ const uid = () => Date.now().toString(36) + Math.random().toString(36).slice(2, 
 const ic = (n, c = 'i') => `<svg class="${c}" aria-hidden="true"><use href="#i-${n}"/></svg>`;
 const FCOR = ['var(--f1)', 'var(--f2)', 'var(--f3)', 'var(--f4)'];
 const FCURTO = ['Recria Seca', 'Recria Águas', 'Pré-terminação', 'Terminação'];
-const CATS = ['bezerro(a)', 'garrote', 'novilha', 'boi magro', 'vaca'];
+const CATS = C.CATEGORIAS.map(c => c.nome);
+const fasesAtivas = L => L.fases.map((f, k) => k).filter(k => C.faseAtiva(L.fases[k]));
 const PES_SUG = [0, 60, 120, 180, 240, 300, 360, 420, 460, 500, 540, 580];
 const KEY = 'suplebov.v1';
 const UFF = 'data:image/png;base64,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';
@@ -383,6 +479,9 @@ function novoLote() { const L = C.loteExemplo(); L.id = uid(); L.nome = 'Novo lo
 function exemplo() { const L = C.loteExemplo(); L.id = 'exemplo'; L.criadoEm = L.atualizadoEm = Date.now(); return L; }
 try { const j = JSON.parse(localStorage.getItem(KEY) || 'null'); if (j && Array.isArray(j.lotes)) S = Object.assign(S, j); } catch (e) {}
 if (!S.lotes.length && !S.exemplo) { S.lotes.push(exemplo()); S.exemplo = true; }
+S.avaliacoes ||= [];
+function migrar() { S.lotes.forEach(L => { L.categoria = C.normalizarCategoria(L.categoria); }); S.avaliacoes ||= []; }
+migrar();
 const lote = id => S.lotes.find(l => l.id === id);
 
 const sujos = new Set(); let tSave = 0;
@@ -395,7 +494,7 @@ function flush() {
   try { localStorage.setItem(KEY, JSON.stringify(S)); } catch (e) {}
   if (!db) { sujos.clear(); return; }
   for (const id of sujos) {
-    const p = id === 'cfg' ? db.doc(dbBase + '/cfg').set({ pasto: JSON.stringify(S.pasto), cfg: S.cfg, exemplo: !!S.exemplo })
+    const p = id === 'cfg' ? db.doc(dbBase + '/cfg').set({ pasto: JSON.stringify(S.pasto), cfg: S.cfg, exemplo: !!S.exemplo, avaliacoes: JSON.stringify(S.avaliacoes || []) })
       : lote(id) ? db.doc(dbBase + '/lote_' + id).set({ json: JSON.stringify(lote(id)) }) : db.doc(dbBase + '/lote_' + id).delete();
     Promise.resolve(p).catch(() => {});
   }
@@ -415,11 +514,11 @@ async function conectarNuvem() {
       const lotes = [];
       for (const s of snap.docs) {
         const x = s.data();
-        if (s.id === 'cfg') { try { S.pasto = JSON.parse(x.pasto); } catch (e) {} if (x.cfg) S.cfg = Object.assign(S.cfg, x.cfg); S.exemplo = !!x.exemplo; }
+        if (s.id === 'cfg') { try { S.pasto = JSON.parse(x.pasto); } catch (e) {} if (x.cfg) S.cfg = Object.assign(S.cfg, x.cfg); S.exemplo = !!x.exemplo; if (x.avaliacoes) { try { S.avaliacoes = JSON.parse(x.avaliacoes); } catch (e) {} } }
         else if (x.json) { try { lotes.push(JSON.parse(x.json)); } catch (e) {} }
       }
       lotes.sort((a, b) => (a.criadoEm || 0) - (b.criadoEm || 0));
-      S.lotes = lotes;
+      S.lotes = lotes; migrar();
       try { localStorage.setItem(KEY, JSON.stringify(S)); } catch (e) {}
       aplicarTema(); if (!$('input:focus')) render();
     } else if (S.lotes.length) {
@@ -444,7 +543,7 @@ const AJUDA = {
   ua: ['UA', 'Unidade Animal: 450 kg de peso vivo. Usada para medir a lotação do pasto.'],
   lotacao: ['Lotação', 'Número de cabeças por hectare = nº de animais ÷ área.'],
   ganho: ['Ganho na fase (kg)', 'Quanto cada animal engordou durante a fase. Na planilha original o rótulo é "GMD/Período".'],
-  dias: ['Dias das fases', 'A soma dos dias das 4 fases deve ser igual ao período entre a data inicial e a final. A tabela diária usa a soma dos dias das fases.']
+  dias: ['Fases de produção', 'Marque as fases que fazem parte do seu sistema (Recria seca, Recria águas, Pré-terminação, Terminação). Em cada fase, toque em uma ou mais durações: os dias marcados são somados (ex.: 90 + 60 = 150 dias). Também é possível digitar outro número de dias. Só as fases marcadas aparecem em Suplementação por fase e entram nos cálculos. A soma dos dias das fases deve ser igual ao período entre a data inicial e a final.']
 };
 const FORM = {
   precoCompraCab: 'Preço da @ na entrada × peso inicial em @ (peso ÷ 30)',
@@ -488,8 +587,7 @@ function secaoAnimais(L) {
   return `<div class="card"><h2>${ic('garrote')}Animais</h2>
   ${campo(L, 'nome', 'Nome do lote', '', '', { tipo: 'text' })}
   <div class="g2">${campo(L, 'sexo', 'Sexo', '', '', { tipo: 'sel', ops: [['M', 'Macho'], ['F', 'Fêmea']] })}
-  ${campo(L, 'categoria', 'Categoria', '', '', { tipo: 'text', list: 'cats' })}</div>
-  <datalist id="cats">${CATS.map(c => `<option value="${c}">`).join('')}</datalist>
+  ${campo(L, 'categoria', 'Categoria', '', '', { tipo: 'sel', ops: [...(CATS.includes(L.categoria) ? [] : [[L.categoria || '', L.categoria ? L.categoria + ' (anterior)' : 'Selecione…']]), ...CATS.map(c => [c, c])] })}</div>
   <div class="g2">${campo(L, 'nAnimais', 'Nº de animais', 'cab', 'boi')}${campo(L, 'pesoInicialKg', 'Peso médio inicial', 'kg', 'balanca')}</div>
   <div id="o-animais"></div></div>`;
 }
@@ -497,16 +595,28 @@ function secaoDatas(L) {
   return `<div class="card"><h2>${ic('cal')}Datas e área</h2>
   <div class="g2">${campo(L, 'dataInicial', 'Data inicial', '', '', { tipo: 'date' })}${campo(L, 'dataFinal', 'Data final', '', '', { tipo: 'date' })}</div>
   ${campo(L, 'areaHa', 'Área', 'ha', 'mapa', { ajuda: 'lotacao' })}
-  <h3 style="margin-top:6px">Dias de cada fase ${btnInfo('dias')}</h3>
-  <div class="g2">${L.fases.map((f, k) => campo(L, `fases.${k}.dias`, `P${k + 1} · ${FCURTO[k]}`, 'dias')).join('')}</div>
+  <h3 style="margin-top:6px">Fases de produção ${btnInfo('dias')}</h3>
+  <p class="muted" style="margin:0 0 10px;font-size:15px">Marque as fases do seu sistema e toque nas durações. Pode marcar mais de uma duração: os dias são somados.</p>
+  ${L.fases.map((f, k) => selFase(L, k)).join('')}
   <div id="o-datas"></div></div>`;
 }
+function selFase(L, k) {
+  const f = L.fases[k], on = C.faseAtiva(f), op = Array.isArray(f.opcoes) ? f.opcoes : [];
+  const soma = op.reduce((a, b) => a + b, 0), manual = on && !(op.length && soma === Math.round(+f.dias));
+  return `<div class="fsel ${on ? 'on' : 'off'}" style="--fc:${FCOR[k]}" id="fs${k}"><div class="hd">
+  <button class="tg" aria-pressed="${on}" data-fase="${k}"><span class="bx" aria-hidden="true">${on ? '✓' : ''}</span><span>P${k + 1} · ${esc(C.NOMES_FASES[k])}</span></button>
+  <span class="tot">${on ? fmt(+f.dias, 0) + ' dias' : '<span class="muted">não incluída</span>'}</span></div>
+  <div class="opts" role="group" aria-label="Duração da fase ${k + 1}">${C.OPCOES_DIAS.map(d => `<button class="opt" aria-pressed="${on && op.includes(d)}" data-opdia="${k},${d}">${d} dias</button>`).join('')}</div>
+  <details class="man" ${manual ? 'open' : ''}><summary class="muted" style="font-size:14px;font-weight:700;cursor:pointer;min-height:32px">Outro número de dias</summary>${campo(L, `fases.${k}.dias`, 'Dias da fase', 'dias')}</details></div>`;
+}
 function secaoFases(L) {
-  return L.fases.map((f, k) => `<div class="fase" style="--fc:${FCOR[k]}"><h3><span class="chip">Período ${k + 1}</span> ${esc(C.NOMES_FASES[k])}</h3>
+  const at = fasesAtivas(L);
+  if (!at.length) return `<div class="warn">Nenhuma fase selecionada. Marque as fases em <b>Datas e área</b>.</div>`;
+  return at.map(k => [L.fases[k], k]).map(([f, k]) => `<div class="fase" style="--fc:${FCOR[k]}"><h3><span class="chip">Período ${k + 1}</span> ${esc(C.NOMES_FASES[k])}</h3>
   <div class="g2 k">${campo(L, `fases.${k}.consumoPctPV`, 'Consumo', '% P.V.', 'cocho', { step: 0.1, ajuda: 'pv' })}
   ${campo(L, `fases.${k}.gmd`, 'GMD esperado', 'kg/dia', 'graf', { step: 0.05, ajuda: 'gmd' })}</div>
   ${campo(L, `fases.${k}.custoSupKg`, 'Custo do suplemento', 'R$/kg', 'moeda')}
-  <button class="btn sec sm" data-sug="${k}">${ic('capim')}Sugerir GMD pela qualidade do pasto</button></div>`).join('') + `<p class="muted">Os valores calculados de cada período aparecem na aba <b>Protocolo nutricional</b>.</p>`;
+  <button class="btn sec sm" data-sug="${k}">${ic('capim')}Sugerir GMD pela qualidade do pasto</button></div>`).join('') + `<p class="muted">Aparecem só as fases marcadas em <b>Datas e área</b>. Os valores calculados de cada período aparecem na aba <b>Protocolo nutricional</b>.</p>`;
 }
 function secaoCustos(L) {
   return `<div class="card"><h2>${ic('moeda')}Custos e preços</h2>
@@ -520,14 +630,14 @@ function saidas(L) {
   const set = (id, h) => { const e = document.getElementById(id); if (e) e.innerHTML = h; };
   set('o-animais', ro('Peso inicial em @', fmt(r.pesoInicialArroba, 3) + ' @') + ro('Preço de compra por cabeça', brl(r.precoCompraCab), 'precoCompraCab') + ro('Compra do lote', brl(r.precoCompraLote), 'precoCompraLote'));
   let dt = ro('Período total', `${fmt(r.periodoDias, 0)} dias · ${fmt(r.periodoMeses, 2)} meses`) + ro('Lotação', fmt(r.lotacaoCabHa, 2) + ' cab/ha') + ro('Soma dos dias das fases', fmt(r.diasFases, 0) + ' dias');
-  dt += `<div class="muted" style="font-size:14px;margin:6px 0">${r.fases.map((f, k) => `<span class="chip" style="--fc:${FCOR[k]}">P${k + 1}</span> ${dBR(isoAdd(L.dataInicial, f.inicio - 1))} a ${dBR(isoAdd(L.dataInicial, f.fim - 1))}`).join('<br>')}</div>`;
-  if (ok(r.periodoDias) && r.periodoDias > 0 && r.diasFases !== r.periodoDias) dt += `<div class="warn">A soma dos dias das fases (${r.diasFases}) não bate com o período (${r.periodoDias} dias).<br><button class="btn sm" style="margin-top:8px" data-x="ajustar">Ajustar a última fase automaticamente</button></div>`;
+  dt += `<div class="muted" style="font-size:14px;margin:6px 0">${r.fases.map((f, k) => f.dias ? `<span class="chip" style="--fc:${FCOR[k]}">P${k + 1}</span> ${dBR(isoAdd(L.dataInicial, f.inicio - 1))} a ${dBR(isoAdd(L.dataInicial, f.fim - 1))}` : '').filter(Boolean).join('<br>')}</div>`;
+  if (ok(r.periodoDias) && r.periodoDias > 0 && r.diasFases !== r.periodoDias) dt += `<div class="warn">A soma dos dias das fases (${r.diasFases}) não bate com o período (${r.periodoDias} dias).<div class="row" style="margin-top:8px"><button class="btn sm" data-x="ajustar">Ajustar a última fase</button><button class="btn sec sm" data-x="ajustardata">Ajustar a data final (${dBR(isoAdd(L.dataInicial, r.diasFases))})</button></div></div>`;
   set('o-datas', dt);
-  r.fases.forEach((f, k) => set('o-f' + k, `${ro('Dias', fmt(f.dias, 0))}${ro('Ganho na fase (kg)', fmt(f.ganho, 1) + ' kg', 'ganho')}${ro('Consumo por cabeça', fmt(f.consSupCab, 2) + ' kg', 'consumo')}${ro('Custo do suplemento', brl(f.custoSup), 'custoSup')}`));
+  r.fases.forEach((f, k) => f.ativa && set('o-f' + k, `${ro('Dias', fmt(f.dias, 0))}${ro('Ganho na fase (kg)', fmt(f.ganho, 1) + ' kg', 'ganho')}${ro('Consumo por cabeça', fmt(f.consSupCab, 2) + ' kg', 'consumo')}${ro('Custo do suplemento', brl(f.custoSup), 'custoSup')}`));
   set('o-custos', ro('Despesas totais do lote', brl(r.despesasTotaisLote), 'despesas') + ro('Custo total da operação', brl(r.custoTotalOperacao), 'custoOp'));
   const neg = r.resultadoLiquido < 0;
   set('o-live', `${v.erros.map(e => `<div class="error">${esc(e)}</div>`).join('')}${v.avisos.filter(a => !a.startsWith('A soma')).map(e => `<div class="warn">${esc(e)}</div>`).join('')}
-   <div class="hero ${neg ? 'neg' : ''}"><div class="l">Resultado líquido do lote</div><div class="v">${brl(r.resultadoLiquido)}</div>
+   <div class="hero ${neg ? 'neg' : ''}"><div class="l">Resultado líquido do lote${neg ? ' (prejuízo)' : ''}</div><div class="v">${brl(r.resultadoLiquido)}</div>
    <div class="row"><span>${brl(r.resultadoCab)}/cab</span><span>${pct(r.rendMensal)} ao mês</span><span>Peso final ${fmt(r.pesoFinalKg, 1)} kg</span></div></div>`);
   return r;
 }
@@ -568,18 +678,31 @@ function rosca(itens) {
 
 /* ---------- telas ---------- */
 function topo(tit, back, extra = '') {
-  $('#top').innerHTML = `${back ? `<button class="ib" data-x="${back}" aria-label="Voltar">${ic('back')}</button>` : `<svg width="40" height="40" aria-hidden="true"><use href="#i-logo"/></svg>`}<h1>${esc(tit)}</h1>${extra || (back ? '' : '<img class="uff" src="'+UFF+'" alt="UFF">')}`;
+  $('#top').innerHTML = `${back ? `<button class="ib" data-x="${back}" aria-label="Voltar">${ic('back')}</button>` : `<svg class="logo" viewBox="6 2 88 62" role="img" aria-label="BEEF UFF+ – Nelore"><use href="#i-nelore"/></svg>`}<h1>${esc(tit)}</h1>${extra || (back ? '' : '<img class="uff" src="'+UFF+'" alt="UFF">')}`;
 }
 function telaLotes() {
   topo('BEEF UFF+ · Lotes');
   if (!S.lotes.length) return `<div class="empty">${ilustra()}<h2>Nenhum lote ainda</h2><p>Toque em <b>+</b> para começar.</p></div>`;
   return S.lotes.map(L => {
-    const r = C.calcular(L), neg = r.resultadoLiquido < 0;
+    const r = C.calcular(L);
     return `<button class="lote" data-open="${esc(L.id)}"><div class="row" style="justify-content:space-between;align-items:flex-start"><div style="flex:1;min-width:180px">
     <div class="t">${esc(L.nome)}</div><div class="m">${ic('boi', 'i')} ${fmt(+L.nAnimais, 0)} cab · ${esc(L.categoria)} · ${L.sexo === 'F' ? 'fêmeas' : 'machos'}</div>
     <div class="m">${dBR(L.dataInicial)} a ${dBR(L.dataFinal)}</div></div>${spark(r)}</div>
-    <div class="row" style="justify-content:space-between;margin-top:6px"><span class="r ${neg ? 'neg' : 'pos'}">${brl(r.resultadoLiquido)}</span><span class="m">${fmt(r.pesoInicialArroba * 30, 0)} → ${fmt(r.pesoFinalKg, 0)} kg</span></div></button>`;
-  }).join('') + `<p class="muted" style="font-size:14px">O "Lote exemplo" traz os valores padrão da planilha.</p>`;
+    <div class="row" style="justify-content:space-between;margin-top:6px"><span class="r">${resLiq(r.resultadoLiquido)}</span><span class="m">${fmt(r.pesoInicialArroba * 30, 0)} → ${fmt(r.pesoFinalKg, 0)} kg</span></div></button>`;
+  }).join('') + composicao() + `<p class="muted" style="font-size:14px">O "Lote exemplo" traz os valores padrão da planilha.</p>`;
+}
+function composicao() {
+  const g = {};
+  S.lotes.forEach(L => {
+    const c = L.categoria || 'Sem categoria', r = C.calcular(L), n = +L.nAnimais || 0;
+    const o = g[c] ||= { lotes: 0, cab: 0, pi: 0, pf: 0 };
+    o.lotes++; o.cab += n; o.pi += n * (+L.pesoInicialKg || 0); o.pf += n * (ok(r.pesoFinalKg) ? r.pesoFinalKg : 0);
+  });
+  const ks = [...CATS.filter(c => g[c]), ...Object.keys(g).filter(c => !CATS.includes(c))];
+  if (!ks.length) return '';
+  const tot = ks.reduce((a, c) => a + g[c].cab, 0) || 1;
+  return `<div class="card"><h2>${ic('garrote')}Composição por categoria</h2><div class="scroll"><table><thead><tr><th>Categoria</th><th>Lotes</th><th>Cabeças</th><th>% do rebanho</th><th>Peso médio<br>inicial (kg)</th><th>Peso médio<br>final (kg)</th><th>Arrobas<br>produzidas</th></tr></thead><tbody>
+  ${ks.map(c => { const o = g[c]; return `<tr><td><b>${esc(c)}</b></td><td>${o.lotes}</td><td>${fmt(o.cab, 0)}</td><td>${fmt(o.cab / tot * 100, 1)}</td><td>${fmt(o.pi / o.cab, 1)}</td><td>${fmt(o.pf / o.cab, 1)}</td><td>${fmt((o.pf - o.pi) / C.ARROBA, 1)}</td></tr>`; }).join('')}</tbody></table></div></div>`;
 }
 function ilustra() {
   return `<svg viewBox="0 0 340 150" aria-hidden="true"><rect x="0" y="100" width="340" height="50" rx="12" fill="#C5E1A5"/><path d="M20 100 L20 70 M80 100 L80 70 M140 100 L140 70 M20 78 H140 M20 92 H140" stroke="var(--sec)" stroke-width="5" stroke-linecap="round"/><circle cx="290" cy="34" r="18" fill="var(--yel)"/><g transform="translate(190 52) scale(2.2)" stroke="var(--ink)" stroke-width="1.6" fill="none" stroke-linecap="round" stroke-linejoin="round"><path d="M4 14c0-3 2-5 5-5h6c2 0 3-1 4-2l1 2-1 2v3c0 1-.5 2-1.5 2"/><path d="M6 14v5M9 15v4M15 15v4M18 16v3"/></g><path d="M170 140c0-12 2-20 8-30M176 140c0-8-4-14-10-18M300 140c0-10 3-17 9-24M306 140c-1-7-5-12-11-15" stroke="#558B2F" stroke-width="3" fill="none" stroke-linecap="round"/></svg>`;
@@ -610,7 +733,7 @@ function subResumo(L, r) {
   const v = C.validar(L, r), neg = r.resultadoLiquido < 0;
   const pm = C.calcularPesagens(L).colunas.filter(c => ok(c.media)).map(c => ({ x: c.dia + 1, y: c.media }));
   return `${v.erros.map(e => `<div class="error">${esc(e)}</div>`).join('')}${v.avisos.map(e => `<div class="warn">${esc(e)}</div>`).join('')}
-  <div class="hero ${neg ? 'neg' : ''}"><div class="l">${neg ? 'Prejuízo' : 'Resultado líquido'} do lote </div><div class="v">${brl(r.resultadoLiquido)}</div>
+  <div class="hero ${neg ? 'neg' : ''}"><div class="l">Resultado líquido do lote${neg ? ' (prejuízo)' : ''}</div><div class="v">${brl(r.resultadoLiquido)}</div>
   <div class="row"><span>${brl(r.resultadoCab)} por cabeça</span><span>${brl(r.resultadoHa)} por hectare</span></div></div>
   <div class="grid">
   ${tile('Rendimento do capital', pct(r.rendMensal) + ' <span style="font-size:16px">ao mês</span>', pct(r.rendPeriodo) + ' no período de ' + fmt(r.periodoMeses, 2) + ' meses', 'moeda', 'rend')}
@@ -619,35 +742,36 @@ function subResumo(L, r) {
   ${tile('GMD médio', fmt(r.gmdMedio, 4) + ' kg/dia', 'média ponderada pelos dias das fases', 'boi', 'gmdMedio')}
   </div>
   <div class="card" style="margin-top:14px"><h2>${ic('graf')}Curva de peso vivo</h2>${curva(L, r, pm)}
-  <div class="leg">${r.fases.map((f, k) => `<span class="chip" style="--fc:${FCOR[k]}">P${k + 1} ${FCURTO[k]}</span>`).join('')}${pm.length ? '<span class="chip" style="--fc:var(--sec);color:#fff">● média das pesagens</span>' : ''}</div></div>
+  <div class="leg">${r.fases.map((f, k) => !f.ativa ? '' : `<span class="chip" style="--fc:${FCOR[k]}">P${k + 1} ${FCURTO[k]}</span>`).join('')}${pm.length ? '<span class="chip" style="--fc:var(--sec);color:#fff">● média das pesagens</span>' : ''}</div></div>
   <div class="card"><h2>${ic('cocho')}GMD e consumo por fase</h2><div class="scroll"><table><thead><tr><th>Fase</th><th>GMD<br>kg/dia</th><th>Consumo<br>% P.V.</th><th>Ganho<br>kg</th></tr></thead><tbody>
-  ${r.fases.map((f, k) => `<tr><td><span class="chip" style="--fc:${FCOR[k]}">P${k + 1}</span> <span class="muted">${FCURTO[k]}</span></td><td>${fmt(f.gmd, 3)}</td><td>${fmt(+L.fases[k].consumoPctPV, 2)}</td><td>${fmt(f.ganho, 1)}</td></tr>`).join('')}</tbody></table></div></div>`;
+  ${r.fases.map((f, k) => !f.ativa ? '' : `<tr><td><span class="chip" style="--fc:${FCOR[k]}">P${k + 1}</span> <span class="muted">${FCURTO[k]}</span></td><td>${fmt(f.gmd, 3)}</td><td>${fmt(+L.fases[k].consumoPctPV, 2)}</td><td>${fmt(f.ganho, 1)}</td></tr>`).join('')}</tbody></table></div></div>`;
 }
 function subProtocolo(L, r) {
   return `<div class="card"><h2>${ic('cocho')}Protocolo nutricional do período</h2>
   <p class="muted" style="margin-top:0">${dBR(L.dataInicial)} a ${dBR(L.dataFinal)} · ${fmt(r.diasFases, 0)} dias · ${fmt(+L.nAnimais, 0)} cabeças</p>
   <div class="scroll"><table><thead><tr><th>Período</th><th>Dias</th><th>% P.V.</th><th>GMD<br>kg/dia</th><th>Consumo<br>kg/cab</th><th>Consumo<br>kg/lote</th><th>Ganho<br>kg</th><th>Custo<br>R$</th></tr></thead><tbody>
-  ${r.fases.map((f, k) => `<tr><td><span class="chip" style="--fc:${FCOR[k]}">P${k + 1}</span> <span class="muted">${FCURTO[k]}</span></td><td>${fmt(f.dias, 0)}</td><td>${fmt(+L.fases[k].consumoPctPV, 2)}</td><td>${fmt(f.gmd, 3)}</td><td>${fmt(f.consSupCab, 2)}</td><td>${fmt(f.consSupLote, 1)}</td><td>${fmt(f.ganho, 1)}</td><td>${fmt(f.custoSup, 2)}</td></tr>`).join('')}</tbody>
+  ${r.fases.map((f, k) => !f.ativa ? '' : `<tr><td><span class="chip" style="--fc:${FCOR[k]}">P${k + 1}</span> <span class="muted">${FCURTO[k]}</span></td><td>${fmt(f.dias, 0)}</td><td>${fmt(+L.fases[k].consumoPctPV, 2)}</td><td>${fmt(f.gmd, 3)}</td><td>${fmt(f.consSupCab, 2)}</td><td>${fmt(f.consSupLote, 1)}</td><td>${fmt(f.ganho, 1)}</td><td>${fmt(f.custoSup, 2)}</td></tr>`).join('')}</tbody>
   <tfoot><tr><td>Total</td><td>${fmt(r.diasFases, 0)}</td><td></td><td>${fmt(r.gmdMedio, 4)}</td><td>${fmt(r.totalCab, 2)}</td><td>${fmt(r.totalLote, 1)}</td><td>${fmt(r.pesoFinalKg - +L.pesoInicialKg, 1)}</td><td>${fmt(r.custoTotalSuplemento, 2)}</td></tr></tfoot></table></div></div>
   ${subFases(L, r)}${subDiaria(L, r)}`;
 }
 function subFases(L, r) {
   const mx = Math.max(...r.fases.map(f => f.custoSup), 1);
-  return r.fases.map((f, k) => `<div class="fase" style="--fc:${FCOR[k]}"><h3><span class="chip">Período ${k + 1}</span> ${esc(f.nome)}</h3>
+  return r.fases.map((f, k) => !f.ativa ? '' : `<div class="fase" style="--fc:${FCOR[k]}"><h3><span class="chip">Período ${k + 1}</span> ${esc(f.nome)}</h3>
   <div class="muted" style="font-weight:700;margin-bottom:8px">${ic('cal')} ${fmt(f.dias, 0)} dias · ${dBR(isoAdd(L.dataInicial, f.inicio - 1))} a ${dBR(isoAdd(L.dataInicial, f.fim - 1))}</div>
   <div class="grid">${tile('Consumo por cabeça', fmt(f.consSupCab, 2) + ' kg', fmt(+L.fases[k].consumoPctPV, 2) + ' % P.V.', 'cocho', 'consumo')}
   ${tile('Consumo do lote', fmt(f.consSupLote, 1) + ' kg', fmt(f.consSupLote / 1000, 2) + ' t', 'cocho')}
   ${tile('Ganho na fase (kg)', fmt(f.ganho, 1) + ' kg', 'GMD ' + fmt(f.gmd, 3) + ' kg/dia · chega a ' + fmt(f.pesoFinal, 1) + ' kg', 'graf', 'ganho')}
   ${tile('Custo do suplemento', brl(f.custoSup), brl(+L.fases[k].custoSupKg) + '/kg', 'moeda', 'custoSup')}</div></div>`).join('') +
-  `<div class="card"><h2>${ic('moeda')}Custo de suplemento por fase</h2><div class="bars">${r.fases.map((f, k) => `<div class="b"><span>P${k + 1} ${FCURTO[k]}</span><div class="tr"><div class="fl" style="width:${f.custoSup / mx * 100}%;background:${FCOR[k]}"></div></div><span>${brl(f.custoSup)}</span></div>`).join('')}</div>
+  `<div class="card"><h2>${ic('moeda')}Custo de suplemento por fase</h2><div class="bars">${r.fases.map((f, k) => !f.ativa ? '' : `<div class="b"><span>P${k + 1} ${FCURTO[k]}</span><div class="tr"><div class="fl" style="width:${f.custoSup / mx * 100}%;background:${FCOR[k]}"></div></div><span>${brl(f.custoSup)}</span></div>`).join('')}</div>
   ${ro('Total do suplemento', brl(r.custoTotalSuplemento))}</div>`;
 }
 function subDiaria(L, r) {
+  if (V.filtro >= 0 && !C.faseAtiva(L.fases[V.filtro])) V.filtro = -1;
   const rows = r.diario.filter(d => V.filtro < 0 || d.fase === V.filtro);
   const tc = rows.reduce((s, d) => s + d.consCab, 0), tl = rows.reduce((s, d) => s + d.consLote, 0);
   return `<div class="card"><div class="row" style="justify-content:space-between;margin-bottom:10px"><h2 style="margin:0">${ic('cal')}Protocolo nutricional diário</h2>
   <button class="btn sec sm" data-x="csvdiaria">${ic('down')}Exportar CSV</button></div>
-  <div class="tabs" style="margin:0 0 10px;padding:4px 0">${[-1, 0, 1, 2, 3].map(k => `<button aria-selected="${V.filtro === k}" data-filtro="${k}">${k < 0 ? 'Todas' : 'P' + (k + 1) + ' ' + FCURTO[k]}</button>`).join('')}</div>
+  <div class="tabs" style="margin:0 0 10px;padding:4px 0">${[-1, ...fasesAtivas(L)].map(k => `<button aria-selected="${V.filtro === k}" data-filtro="${k}">${k < 0 ? 'Todas' : 'P' + (k + 1) + ' ' + FCURTO[k]}</button>`).join('')}</div>
   <div class="scroll tbl"><table><thead><tr><th>Dia</th><th>Data</th><th>Peso vivo (kg)</th><th>% P.V.</th><th>kg/cab/dia</th><th>kg/lote/dia</th></tr></thead><tbody>
   ${rows.map(d => `<tr><td><i class="dot" style="background:${FCOR[d.fase]}"></i>${d.dia}</td><td>${dBR(isoAdd(L.dataInicial, d.dia - 1))}</td><td>${fmt(d.peso, 1)}</td><td>${fmt(d.consumoPV * 100, 2)}</td><td>${fmt(d.consCab, 4)}</td><td>${fmt(d.consLote, 3)}</td></tr>`).join('')}</tbody>
   <tfoot><tr><td>TOTAL</td><td></td><td></td><td></td><td>${fmt(tc, 4)}</td><td>${fmt(tl, 2)}</td></tr><tr><td>MÉDIA/dia</td><td></td><td></td><td></td><td>${fmt(tc / rows.length, 4)}</td><td>${fmt(tl / rows.length, 4)}</td></tr></tfoot></table></div></div>`;
@@ -657,7 +781,7 @@ function subFin(L, r) {
   return `<div class="card"><h2>${ic('moeda')}Composição dos custos</h2>${rosca(it)}</div>
   <div class="grid">${tile('Receita (venda do lote)', brl(r.precoVendaLote), brl(r.precoVendaCab) + ' por animal · @ a ' + brl(+L.precoArrobaSaida), 'moeda', 'venda')}
   ${tile('Custo total da operação', brl(r.custoTotalOperacao), 'despesas ' + brl(r.despesasTotaisLote) + ' + compra', 'moeda', 'custoOp')}
-  ${tile('Resultado líquido', `<span class="${r.resultadoLiquido < 0 ? 'neg' : 'pos'}">${brl(r.resultadoLiquido)}</span>`, brl(r.resultadoCab) + '/cab · ' + brl(r.resultadoHa) + '/ha', 'graf', 'resultado')}
+  ${tile('Resultado líquido', resLiq(r.resultadoLiquido), brl(r.resultadoCab) + '/cab · ' + brl(r.resultadoHa) + '/ha', 'graf', 'resultado')}
   ${tile('Rendimento do capital', pct(r.rendPeriodo), pct(r.rendMensal) + ' ao mês', 'graf', 'rend')}</div>
   <div class="card" style="margin-top:14px"><h2>${ic('lock')}Detalhamento</h2>
   ${ro('Preço de compra por cabeça', brl(r.precoCompraCab), 'precoCompraCab')}${ro('Compra do lote', brl(r.precoCompraLote), 'precoCompraLote')}
@@ -671,6 +795,60 @@ function subDados(L) {
 }
 function telaPasto() {
   topo('Qualidade do pasto');
+  V.pSub ||= 'diag';
+  const tabs = `<div class="tabs" role="tablist"><button role="tab" aria-selected="${V.pSub === 'diag'}" data-psub="diag">Degradação do pasto</button><button role="tab" aria-selected="${V.pSub === 'gmd'}" data-psub="gmd">GMD por qualidade</button><button role="tab" aria-selected="${V.pSub === 'ref'}" data-psub="ref">Referência técnica</button></div>`;
+  return tabs + (V.pSub === 'gmd' ? telaGmdPasto() : V.pSub === 'ref' ? refTecnica() : diagPasto());
+}
+const DG_COR = ['dg0', 'dg1', 'dg2', 'dg3'];
+const DG_TXT = ['Pastagem em boas condições. Manter o manejo e monitorar.', 'Início de degradação. Corrigir o manejo (lotação, altura de entrada e saída, adubação de manutenção).', 'Degradação já instalada. Recuperar a pastagem (correção do solo, adubação, controle de plantas indesejáveis).', 'Degradação severa. Avaliar renovação ou reforma da pastagem.'];
+function diagPasto() {
+  const A = V.aval ||= { nome: '', data: hojeISO(), desej: '', indes: '', solo: '' };
+  const r = C.classificarPasto(parseNum(A.desej), parseNum(A.indes), parseNum(A.solo));
+  const inp = (k, rot, cor) => `<label class="f" for="q_${k}"><span><i class="dot" style="background:${cor}"></i>${rot}</span><div class="inp" id="qi_${k}">${ic('pen', 'i pen')}<input id="q_${k}" data-aval="${k}" inputmode="decimal" value="${esc(A[k])}" autocomplete="off"><span class="u">%</span></div></label>`;
+  return `<div class="card"><h2>${ic('capim')}Avaliar uma pastagem</h2>
+  <p class="muted" style="margin-top:0;font-size:15px">Estime a proporção da área ocupada por cada componente. Os três valores devem somar 100 %.</p>
+  <div class="g2"><label class="f" for="q_nome"><span>Pasto / piquete</span><div class="inp">${ic('pen', 'i pen')}<input id="q_nome" data-aval="nome" value="${esc(A.nome)}" placeholder="Ex.: Piquete 3" autocomplete="off"></div></label>
+  <label class="f" for="q_data"><span>Data da avaliação</span><div class="inp">${ic('pen', 'i pen')}<input type="date" id="q_data" data-aval="data" value="${esc(A.data)}"></div></label></div>
+  <div class="grid">${inp('desej', 'Plantas desejáveis', '#2E7D32')}${inp('indes', 'Plantas indesejáveis', '#EF6C00')}${inp('solo', 'Solo descoberto', '#8D6E63')}</div>
+  <div class="row"><button class="btn ghost sm" data-x="completar">Completar o 3º valor para 100 %</button><button class="btn ghost sm" data-x="limparaval">Limpar</button></div>
+  </div><div id="o-pasto">${resultadoPasto(r)}</div>
+  ${S.avaliacoes.length ? `<div class="card"><h2>${ic('cal')}Avaliações salvas (${S.avaliacoes.length})</h2>${S.avaliacoes.slice().reverse().map(a => { const x = C.classificarPasto(a.desej, a.indes, a.solo); return `<div class="ro" style="flex-wrap:wrap"><span style="flex-direction:column;align-items:flex-start;gap:0"><b style="color:var(--ink)">${esc(a.nome || 'Sem nome')}</b>${dBR(a.data)} · desej. ${fmt(a.desej, 1)} % · indes. ${fmt(a.indes, 1)} % · solo ${fmt(a.solo, 1)} %</span><span><b class="${DG_COR[x.classe]}" style="color:#fff;padding:2px 10px;border-radius:999px;font-size:14px">${x.valido ? esc(x.nivel) : '—'}</b><button class="info" data-delaval="${esc(a.id)}" aria-label="Excluir avaliação">${ic('trash')}</button></span></div>`; }).join('')}</div>` : ''}
+  ${quadroCriterios()}`;
+}
+function resultadoPasto(r) {
+  if (!r.valido) return `<div class="card">${r.erros.map(e => `<div class="error">${esc(e)}</div>`).join('')}${escala(-1)}</div>`;
+  const pi = r.porIndicador, nomes = { desej: 'Plantas desejáveis', indes: 'Plantas indesejáveis', solo: 'Solo descoberto' };
+  const alerta = ['indes', 'solo'].filter(k => pi[k] > r.classe);
+  return `<div class="res ${DG_COR[r.classe]}" role="status"><div style="font-weight:700;opacity:.95">Condição da pastagem</div><div class="n">${esc(r.nivel)}</div><div style="font-weight:700;margin-top:4px">${DG_TXT[r.classe]}</div></div>
+  <div class="card">${escala(r.classe)}
+  <div class="pbar" role="img" aria-label="Desejáveis ${fmt(r.desej, 1)} %, indesejáveis ${fmt(r.indes, 1)} %, solo descoberto ${fmt(r.solo, 1)} %"><span style="width:${r.desej}%;background:#2E7D32"></span><span style="width:${r.indes}%;background:#EF6C00"></span><span style="width:${r.solo}%;background:#8D6E63"></span></div>
+  <div class="grid">${['desej', 'indes', 'solo'].map(k => tile(nomes[k], fmt(r[k], 1) + ' %', `<span class="${DG_COR[pi[k]]}" style="color:#fff;padding:1px 8px;border-radius:999px;font-weight:800">${C.CLASSES_QUADRO[pi[k]]}</span> pelo indicador`)).join('')}
+  ${tile('Solo descoberto + indesejáveis', fmt(r.solo + r.indes, 1) + ' %', 'critério unificado do quadro → ' + C.CLASSES_QUADRO[pi.unificado])}</div>
+  ${alerta.length ? `<div class="warn" style="margin-top:12px">Atenção: pelo indicador isolado, ${alerta.map(k => nomes[k].toLowerCase() + ' indica ' + C.NIVEIS_DEGRADACAO[pi[k]].toLowerCase()).join(' e ')}.</div>` : ''}
+  <button class="btn" style="margin-top:12px" data-x="salvaraval">${ic('down')}Salvar avaliação</button></div>`;
+}
+function escala(c) { return `<div class="escala" aria-hidden="true">${['Não degradado', 'Degradação leve', 'Degradação moderada', 'Degradação forte'].map((n, i) => `<div class="${DG_COR[i]} ${i === c ? 'on' : ''}">${n}</div>`).join('')}</div>`; }
+function quadroCriterios() {
+  const LD = C.LIMITES_DEGRADACAO;
+  return `<div class="card"><h2>${ic('info')}Critérios de classificação</h2>
+  <p class="muted" style="margin-top:0;font-size:14px">Quadro "Limites mínimos e máximos de cada classe" (Martins et al., 2026). A classificação principal usa a sugestão unificada: solo descoberto + plantas indesejáveis. Os indicadores isolados aparecem para conferência.</p>
+  <div class="scroll"><table class="qd"><thead><tr><th>Indicador / nível de degradação</th>${C.CLASSES_QUADRO.map((c, i) => `<th>${c}<br><span style="font-weight:600">${C.NIVEIS_DEGRADACAO[i].replace('DEGRADAÇÃO ', '').toLowerCase()}</span></th>`).join('')}</tr></thead><tbody>
+  ${['solo', 'indes', 'desej', 'unificado'].map(k => `<tr><td>${esc(LD[k].rotulo)}</td>${LD[k].faixas.map(f => `<td>${esc(f)}</td>`).join('')}</tr>`).join('')}</tbody></table></div>
+  <div class="warn" style="margin-top:10px;font-size:14px">Pendente de validação técnica: nos limites que o quadro repete em duas classes (10, 20, 30, 40 e 60 %), o valor exato foi colocado na classe de menor degradação, exceto onde o quadro indica "≤" ou "≥" para a classe forte (desejáveis ≤ 40 %; soma ≥ 60 %). A correspondência Ausente → não degradado, Baixa → leve, Moderado → moderada e Forte → forte também deve ser confirmada no texto da publicação.</div>
+  <button class="btn ghost sm" data-psub="ref">Ver referência técnica</button></div>`;
+}
+const REF_AUT = ['Carlos Eugênio Martins', 'Ricardo Guimarães Andrade', 'Sandra Furlan Nogueira', 'Guilherme Kangussu Donagemma', 'Róberson Machado Pimentel', 'Fabiana Santos Vilela', 'Maurilio Fernandes de Oliveira', 'Ismael Nacarati da Silva', 'Flávia Fernanda Simili', 'Naylor Bastiani Perez', 'Gustavo Bayma', 'Guilhermo Francklin de Souza Congio', 'José Henrique de Albuquerque Rangel', 'Marcos Cicarini Hott', 'Wadson Sebastião Duarte da Rocha', 'Renato Serena Fontaneli', 'José Marinaldo Gleriani', 'Diogo Nepomuceno Cosenza'];
+const REF_TXT = 'MARTINS, C. E.; ANDRADE, R. G.; NOGUEIRA, S. F.; DONAGEMMA, G. K.; PIMENTEL, R. M.; VILELA, F. S.; OLIVEIRA, M. F. de; SILVA, I. N. da; SIMILI, F. F.; PEREZ, N. B.; BAYMA, G.; CONGIO, G. F. de S.; RANGEL, J. H. de A.; HOTT, M. C.; ROCHA, W. S. D. da; FONTANELI, R. S.; GLERIANI, J. M.; COSENZA, D. N. Diagnóstico e monitoramento de pastagens no bioma Mata Atlântica. In: DIAGNÓSTICO e monitoramento de pastagens nos biomas brasileiros. Brasília, DF: Embrapa, 2026.';
+function refTecnica() {
+  return `<div class="card ref"><h2>${ic('info')}Referência técnica</h2>
+  <p><b>Obra:</b> Diagnóstico e monitoramento de pastagens nos biomas brasileiros. Brasília, DF: Embrapa, 2026.</p>
+  <p><b>Capítulo:</b> Diagnóstico e monitoramento de pastagens no bioma Mata Atlântica.</p>
+  <p><b>Autores (${REF_AUT.length}):</b></p><ol style="margin:0 0 12px;padding-inline-start:22px">${REF_AUT.map(a => `<li>${esc(a)}</li>`).join('')}</ol>
+  <h3>Como citar (ABNT)</h3><pre style="white-space:pre-wrap;background:var(--lock);padding:12px;border-radius:12px;font-size:14px">${esc(REF_TXT)}</pre>
+  <button class="btn sec sm" data-x="copiarref">${ic('copy')}Copiar referência</button>
+  <p class="muted" style="font-size:14px;margin-top:12px">Uso no BEEF UFF+: os limites da aba "Degradação do pasto" vêm do quadro "Limites mínimos e máximos de cada classe" deste capítulo. A classificação automática é uma ferramenta de apoio e não substitui a avaliação técnica no campo.</p></div>`;
+}
+function telaGmdPasto() {
   const cls = ['#C9A66B', '#B5C46A', '#7FB55A', '#2E9D3A'];
   return `<p class="muted">GMD esperado (kg/animal/dia) por qualidade do pasto e estratégia de suplementação. Toque para editar. Esta tabela alimenta o botão "Sugerir GMD" das fases.</p>
   ${S.pasto.map((row, q) => `<div class="card" style="border-left:10px solid ${cls[q]}"><h3>${ic('capim')}Pasto ${esc(C.QUALIDADES[q].toLowerCase())}</h3>
@@ -758,8 +936,8 @@ function relatorio(L) {
   const tr = (a, b) => `<tr><td>${a}</td><td style="text-align:right">${b}</td></tr>`;
   return `<!DOCTYPE html><html lang="pt-BR"><meta charset="utf-8"><title>Relatório – ${esc(L.nome)}</title><style>body{font:14px/1.4 Arial,sans-serif;max-width:760px;margin:24px auto;color:#1F2421}h1{color:#2E7D32}table{border-collapse:collapse;width:100%;margin-bottom:16px}td,th{border-bottom:1px solid #ddd;padding:5px}th{text-align:left;background:#F1F0EC}</style>
   <h1>BEEF UFF+ – ${esc(L.nome)}</h1><p>${fmt(+L.nAnimais, 0)} cabeças · ${esc(L.categoria)} · ${dBR(L.dataInicial)} a ${dBR(L.dataFinal)} (${r.periodoDias} dias) · ${fmt(+L.areaHa, 2)} ha</p>
-  <h2>Resultado</h2><table>${tr('Resultado líquido', brl(r.resultadoLiquido))}${tr('Por cabeça / por hectare', brl(r.resultadoCab) + ' / ' + brl(r.resultadoHa))}${tr('Rendimento do capital (período / mensal)', pct(r.rendPeriodo) + ' / ' + pct(r.rendMensal))}${tr('Peso inicial → final', fmt(+L.pesoInicialKg, 1) + ' → ' + fmt(r.pesoFinalKg, 1) + ' kg (' + fmt(r.pesoFinalArroba, 3) + ' @)')}${tr('GMD médio', fmt(r.gmdMedio, 4) + ' kg/dia')}${tr('Produção de @', fmt(r.producaoArrobaCab, 3) + ' @/cab · ' + fmt(r.producaoArrobaLote, 2) + ' @/lote · ' + fmt(r.produtividadeArrobaHa, 2) + ' @/ha')}</table>
-  <h2>Fases</h2><table><tr><th>Fase</th><th>Dias</th><th>% P.V.</th><th>GMD</th><th>Consumo/cab</th><th>Consumo/lote</th><th>Ganho</th><th>Custo</th></tr>${r.fases.map((f, k) => `<tr><td>P${k + 1} ${esc(f.nome)}</td><td>${f.dias}</td><td>${fmt(+L.fases[k].consumoPctPV, 2)}</td><td>${fmt(f.gmd, 3)}</td><td>${fmt(f.consSupCab, 2)} kg</td><td>${fmt(f.consSupLote, 1)} kg</td><td>${fmt(f.ganho, 1)} kg</td><td>${brl(f.custoSup)}</td></tr>`).join('')}</table>
+  <h2>Resultado</h2><table>${r.resultadoLiquido < 0 ? `<tr><td>Resultado líquido</td><td style="text-align:right;background:#C62828;color:#fff;font-weight:bold">${brl(r.resultadoLiquido)}</td></tr>` : tr('Resultado líquido', brl(r.resultadoLiquido))}${tr('Por cabeça / por hectare', brl(r.resultadoCab) + ' / ' + brl(r.resultadoHa))}${tr('Rendimento do capital (período / mensal)', pct(r.rendPeriodo) + ' / ' + pct(r.rendMensal))}${tr('Peso inicial → final', fmt(+L.pesoInicialKg, 1) + ' → ' + fmt(r.pesoFinalKg, 1) + ' kg (' + fmt(r.pesoFinalArroba, 3) + ' @)')}${tr('GMD médio', fmt(r.gmdMedio, 4) + ' kg/dia')}${tr('Produção de @', fmt(r.producaoArrobaCab, 3) + ' @/cab · ' + fmt(r.producaoArrobaLote, 2) + ' @/lote · ' + fmt(r.produtividadeArrobaHa, 2) + ' @/ha')}</table>
+  <h2>Fases</h2><table><tr><th>Fase</th><th>Dias</th><th>% P.V.</th><th>GMD</th><th>Consumo/cab</th><th>Consumo/lote</th><th>Ganho</th><th>Custo</th></tr>${r.fases.map((f, k) => !f.ativa ? '' : `<tr><td>P${k + 1} ${esc(f.nome)}</td><td>${f.dias}</td><td>${fmt(+L.fases[k].consumoPctPV, 2)}</td><td>${fmt(f.gmd, 3)}</td><td>${fmt(f.consSupCab, 2)} kg</td><td>${fmt(f.consSupLote, 1)} kg</td><td>${fmt(f.ganho, 1)} kg</td><td>${brl(f.custoSup)}</td></tr>`).join('')}</table>
   <h2>Financeiro</h2><table>${tr('Compra dos animais', brl(r.precoCompraLote))}${tr('Suplemento', brl(r.custoTotalSuplemento))}${tr('Terra', brl(r.custoTerra))}${tr('Sanitário', brl(r.custoSanitario))}${tr('Mão de obra', brl(r.custoMaoObra))}${tr('Despesas totais do lote', brl(r.despesasTotaisLote))}${tr('Custo total da operação', brl(r.custoTotalOperacao))}${tr('Venda do lote', brl(r.precoVendaLote))}</table>
   <p style="color:#666">Gerado pelo BEEF UFF+ em ${new Date().toLocaleDateString('pt-BR')}. Baseado na planilha do Prof. D. Sc. Wagner Pessanha Tamy, UFF. Para PDF, abra no navegador e use Imprimir → Salvar como PDF.</p></html>`;
 }
@@ -780,6 +958,13 @@ function render() {
 function irPara(aba) { V.aba = aba; V.wiz = null; if (aba !== 'lotes') V.lote = null; fecharSheet(); render(); scrollTo(0, 0); }
 
 /* ---------- eventos ---------- */
+function atualizarPasto() {
+  const A = V.aval;
+  ['desej', 'indes', 'solo'].forEach(k => { const v = parseNum(A[k]), e = document.getElementById('qi_' + k); if (e) e.classList.toggle('err', String(A[k]).trim() !== '' && (!ok(v) || v < 0 || v > 100)); });
+  const o = document.getElementById('o-pasto'); if (o) o.innerHTML = resultadoPasto(C.classificarPasto(parseNum(A.desej), parseNum(A.indes), parseNum(A.solo)));
+}
+function reRender() { const y = scrollY; render(); scrollTo(0, y); }
+function editouFase(L) { if (!V.wiz) salvar(L); reRender(); }
 function setK(L, k, val) { const p = k.split('.'); let o = L; while (p.length > 1) o = o[p.shift()]; o[p[0]] = val; }
 function alvoLote() { return V.wiz ? V.wiz.L : lote(V.lote); }
 document.addEventListener('input', e => {
@@ -790,8 +975,21 @@ document.addEventListener('input', e => {
     if (t.dataset.num) { v = parseNum(v); t.closest('.inp').classList.toggle('err', !ok(v) || v < 0); if (!ok(v)) return; }
     if (/\.dias$/.test(t.dataset.k)) v = Math.max(0, Math.round(v));
     setK(L, t.dataset.k, v);
+    const mf = /^fases\.(\d)\.dias$/.exec(t.dataset.k);
+    if (mf) { // digitou os dias: deixa de usar a seleção rápida
+      const f = L.fases[+mf[1]]; f.opcoes = []; f.ativa = true;
+      const box = document.getElementById('fs' + mf[1]);
+      if (box) { box.className = 'fsel on'; box.querySelector('.tot').textContent = fmt(v, 0) + ' dias'; box.querySelectorAll('.opt').forEach(o => o.setAttribute('aria-pressed', 'false')); const tg = box.querySelector('.tg'); tg.setAttribute('aria-pressed', 'true'); tg.querySelector('.bx').textContent = '✓'; }
+    }
+    if (t.dataset.k === 'categoria') {
+      const c = C.CATEGORIAS.find(x => x.nome === v);
+      if (c && c.sexo) { L.sexo = c.sexo; const sx = document.getElementById('c_sexo'); if (sx) sx.value = c.sexo; }
+    }
     if (t.dataset.k === 'nome' && !V.wiz) topo(L.nome, 'home', `<button class="ib" data-x="menu" aria-label="Opções do lote">⋯</button>`);
     saidas(L); if (!V.wiz) salvar(L);
+  } else if (t.dataset.aval) {
+    const A = V.aval, k = t.dataset.aval; A[k] = t.value;
+    if (['desej', 'indes', 'solo'].includes(k)) atualizarPasto();
   } else if (t.dataset.pasto) {
     const [q, s] = t.dataset.pasto.split(',').map(Number), v = parseNum(t.value);
     if (ok(v) && v >= 0) { S.pasto[q][s] = v; salvar(); }
@@ -804,7 +1002,7 @@ document.addEventListener('change', e => {
     t.files[0].text().then(tx => {
       const j = JSON.parse(tx); if (!j || !Array.isArray(j.lotes)) throw 0;
       confirmar(`Restaurar ${j.lotes.length} lote(s)? Os dados atuais serão substituídos.`, () => {
-        const antigos = S.lotes.map(l => l.id); S = Object.assign(S, j); antigos.forEach(id => sujos.add(id)); S.lotes.forEach(l => sujos.add(l.id)); salvar(); aplicarTema(); render(); toast('Backup restaurado');
+        const antigos = S.lotes.map(l => l.id); S = Object.assign(S, j); migrar(); antigos.forEach(id => sujos.add(id)); S.lotes.forEach(l => sujos.add(l.id)); salvar(); aplicarTema(); render(); toast('Backup restaurado');
       });
     }).catch(() => toast('Arquivo de backup inválido'));
   }
@@ -825,6 +1023,21 @@ document.addEventListener('click', e => {
   if (d.nav) return irPara(d.nav);
   if (d.open) { V.lote = d.open; V.sub = 'resumo'; render(); scrollTo(0, 0); return; }
   if (d.sub) { V.sub = d.sub; render(); return; }
+  if (d.psub) { V.pSub = d.psub; render(); scrollTo(0, 0); return; }
+  if (d.fase !== undefined && L) {
+    const f = L.fases[+d.fase]; f.ativa = !C.faseAtiva(f);
+    if (f.ativa && !(+f.dias > 0) && Array.isArray(f.opcoes) && f.opcoes.length) f.dias = f.opcoes.reduce((a, b) => a + b, 0);
+    return editouFase(L);
+  }
+  if (d.opdia && L) {
+    const [k, dd] = d.opdia.split(',').map(Number), f = L.fases[k];
+    let op = C.faseAtiva(f) && Array.isArray(f.opcoes) ? f.opcoes.slice() : [];
+    if (C.faseAtiva(f) && op.reduce((a, b) => a + b, 0) !== Math.round(+f.dias)) op = []; // estava com dias digitados
+    op = op.includes(dd) ? op.filter(x => x !== dd) : [...op, dd].sort((a, b) => a - b);
+    f.opcoes = op; f.dias = op.reduce((a, b) => a + b, 0); f.ativa = op.length > 0;
+    return editouFase(L);
+  }
+  if (d.delaval) { confirmar('Excluir esta avaliação de pastagem?', () => { S.avaliacoes = S.avaliacoes.filter(a => a.id !== d.delaval); salvar(); render(); }); return; }
   if (d.filtro !== undefined) { V.filtro = +d.filtro; render(); return; }
   if (d.modo) { S.cfg.modo = d.modo; salvar(); render(); return; }
   if (d.tema) { S.cfg.tema = d.tema; aplicarTema(); salvar(); render(); return; }
@@ -848,10 +1061,26 @@ document.addEventListener('click', e => {
     close: fecharSheet,
     home: () => { V.lote = null; render(); },
     cancelwiz: () => { V.wiz = null; render(); },
-    wnext: () => { if (V.wiz.passo === 2) { const r = C.calcular(V.wiz.L); if (!(r.periodoDias > 0)) return toast('A data final deve ser depois da data inicial'); } V.wiz.passo++; render(); scrollTo(0, 0); },
+    wnext: () => { if (V.wiz.passo === 2) { const r = C.calcular(V.wiz.L); if (!(r.periodoDias > 0)) return toast('A data final deve ser depois da data inicial'); if (!fasesAtivas(V.wiz.L).length) return toast('Selecione pelo menos uma fase de produção'); } V.wiz.passo++; render(); scrollTo(0, 0); },
     wprev: () => { V.wiz.passo--; render(); scrollTo(0, 0); },
     wfim: () => { const r = C.calcular(V.wiz.L); if (!(r.periodoDias > 0)) return toast('A data final deve ser depois da data inicial'); const n = V.wiz.L; S.lotes.push(n); salvar(n); V.wiz = null; V.lote = n.id; V.sub = 'resumo'; render(); scrollTo(0, 0); },
-    ajustar: () => { const r = C.calcular(L); const f = L.fases[3]; f.dias = Math.max(0, f.dias + r.periodoDias - r.diasFases); if (!V.wiz) salvar(L); const y = scrollY; render(); scrollTo(0, y); toast('Última fase ajustada para ' + f.dias + ' dias'); },
+    ajustardata: () => { const r = C.calcular(L); L.dataFinal = isoAdd(L.dataInicial, r.diasFases); if (!V.wiz) salvar(L); reRender(); toast('Data final ajustada para ' + dBR(L.dataFinal)); },
+    completar: () => {
+      const A = V.aval, ks = ['desej', 'indes', 'solo'], vz = ks.filter(k => String(A[k]).trim() === '');
+      const alvo = vz.length === 1 ? vz[0] : vz.length === 0 ? 'solo' : null;
+      if (!alvo) return toast('Preencha dois dos três valores');
+      const outros = ks.filter(k => k !== alvo).reduce((a, k) => a + (parseNum(A[k]) || 0), 0);
+      if (outros > 100) return toast('Os dois valores já passam de 100 %');
+      A[alvo] = inNum(Math.round((100 - outros) * 10) / 10) || '0'; reRender();
+    },
+    limparaval: () => { V.aval = null; reRender(); },
+    salvaraval: () => {
+      const A = V.aval, r = C.classificarPasto(parseNum(A.desej), parseNum(A.indes), parseNum(A.solo)); if (!r.valido) return;
+      S.avaliacoes.push({ id: uid(), nome: A.nome.trim(), data: A.data, desej: r.desej, indes: r.indes, solo: r.solo, classe: r.classe, nivel: r.nivel });
+      salvar(); V.aval = null; reRender(); toast('Avaliação salva');
+    },
+    copiarref: () => navigator.clipboard.writeText(REF_TXT).then(() => toast('Referência copiada'), () => toast('Não foi possível copiar')),
+    ajustar: () => { const r = C.calcular(L); const at = fasesAtivas(L); if (!at.length) return toast('Selecione pelo menos uma fase'); const f = L.fases[at[at.length - 1]]; f.dias = Math.max(0, Math.round(+f.dias) + r.periodoDias - r.diasFases); f.opcoes = []; if (!V.wiz) salvar(L); const y = scrollY; render(); scrollTo(0, y); toast('Última fase ajustada para ' + f.dias + ' dias'); },
     menu: () => sheet(`<h3>${esc(L.nome)}</h3><div style="display:grid;gap:10px">
       <button class="btn sec" data-x="dup">${ic('copy')}Duplicar (comparar cenário)</button>
       <button class="btn sec" data-x="rel">${ic('down')}Relatório para imprimir/PDF</button>

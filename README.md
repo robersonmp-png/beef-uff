@@ -5,7 +5,7 @@ App web para celular (PWA) que reproduz a planilha `app_suplementacao_bov_corte.
 
 ## Arquivos
 - `calc.js` — motor de cálculo puro (seção 7 do prompt), sem interface.
-- `calc.test.js` — testes de aceitação (seção 9): `node --test calc.test.js` (43 testes).
+- `calc.test.js` — testes de aceitação (seção 9): `node --test calc.test.js` (48 testes).
 - `app.html` — interface (telas, ícones SVG, gráficos). Fonte para gerar o `index.html`.
 - `build.sh` — gera `index.html` (arquivo único com o motor embutido): `sh build.sh`.
 - `index.html`, `manifest.webmanifest`, `sw.js`, `icon.svg` — versão PWA para hospedar.
@@ -37,3 +37,10 @@ Alternativa: PWABuilder (pwabuilder.com) gera o pacote Android a partir da URL h
 - Pesagens: GMD real entre pesagens, GMD acumulado, média do lote, animais abaixo da
   média e comparação com o GMD planejado da fase (verde / amarelo até 10 % abaixo / vermelho).
 - Relatório: exporta um HTML pronto para imprimir ou salvar como PDF.
+
+## Versão dez/2026
+- Animais: categoria em lista (Bezerro desmamado, Garrote, Novilha, Boi magro, Vaca magra); lotes antigos são convertidos; composição do rebanho por categoria na tela de lotes.
+- Resultado líquido negativo: sinal de menos, letras brancas e fundo vermelho.
+- Logotipo: silhueta de Nelore em traço branco no cabeçalho.
+- Datas e área: fases marcáveis e durações por toque (várias somadas); só as fases marcadas entram nos cálculos e na Suplementação por fase.
+- Nova aba Pasto → Degradação do pasto: classificação pelo quadro "Limites mínimos e máximos de cada classe" (Martins et al., Embrapa, 2026), avaliações salvas e referência técnica.
