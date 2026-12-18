@@ -10,6 +10,68 @@
   var NOMES_FASES = ['Recria 1 (Seca)', 'Recria 2 (Águas)', 'Recria 3 (Pré-terminação)', 'Terminação'];
   var QUALIDADES = ['Ruim', 'Médio', 'Médio alto', 'Excelente'];
   var ESTRATEGIAS = ['Mineral aditivado', 'Mineral proteinado', 'Proteico-energético 0,3% P.V.', 'Proteico-energético 0,5% P.V.'];
+  // Categorias animais (aba Animais). "sexo" é o padrão sugerido ao escolher a categoria (null = não muda).
+  var CATEGORIAS = [
+    { nome: 'Bezerro desmamado', sexo: null },
+    { nome: 'Garrote', sexo: 'M' },
+    { nome: 'Novilha', sexo: 'F' },
+    { nome: 'Boi magro', sexo: 'M' },
+    { nome: 'Vaca magra', sexo: 'F' }
+  ];
+  var CAT_ANTIGAS = { 'bezerro(a)': 'Bezerro desmamado', 'bezerro': 'Bezerro desmamado', 'bezerra': 'Bezerro desmamado',
+    'bezerro desmamado': 'Bezerro desmamado', 'garrote': 'Garrote', 'novilha': 'Novilha', 'boi magro': 'Boi magro',
+    'boi': 'Boi magro', 'vaca': 'Vaca magra', 'vaca magra': 'Vaca magra' };
+  // Lotes antigos guardavam a categoria como texto livre; converte para uma das 5 opções quando reconhecida.
+  function normalizarCategoria(c) {
+    var t = String(c == null ? '' : c).trim();
+    return CAT_ANTIGAS[t.toLowerCase()] || t;
+  }
+  // Durações (dias) oferecidas na seleção rápida de cada fase. Várias opções marcadas são somadas.
+  var OPCOES_DIAS = [30, 60, 90, 120, 150, 180];
+  function faseAtiva(f) { return !!f && f.ativa !== false; }
+  function diasFase(f) { return faseAtiva(f) ? Math.max(0, Math.round(num(f.dias))) : 0; }
+
+  /* Qualidade do pasto: limites do quadro "Limites mínimos e máximos de cada classe"
+     (capítulo "Diagnóstico e monitoramento de pastagens no bioma Mata Atlântica", Embrapa, 2026),
+     conforme o quadro fornecido pelo usuário. Classe 0 = ausente (não degradado) … 3 = forte.
+     Nos limites intermediários que o quadro repete em duas classes (ex.: 20 em "10–20" e "20–30"),
+     o valor exato fica na classe de menor degradação, exceto onde o quadro diz "≤" ou "≥"
+     para a classe forte (desejáveis ≤ 40; soma ≥ 60). Essa leitura dos limites está pendente de validação técnica. */
+  var NIVEIS_DEGRADACAO = ['NÃO DEGRADADO', 'DEGRADAÇÃO LEVE', 'DEGRADAÇÃO MODERADA', 'DEGRADAÇÃO FORTE'];
+  var CLASSES_QUADRO = ['Ausente', 'Baixa', 'Moderado', 'Forte'];
+  var LIMITES_DEGRADACAO = {
+    solo:      { rotulo: 'Solo descoberto (%)',      faixas: ['≤ 10', '(10 – 20)', '(20 – 30)', '(> 30)'] },
+    indes:     { rotulo: 'Plantas indesejáveis (%)', faixas: ['≤ 10', '(10 – 20)', '(20 – 30)', '(> 30)'] },
+    desej:     { rotulo: 'Plantas desejáveis (%)',   faixas: ['≥ 80', '(60 – 80)', '(40 – 60)', '(≤ 40)'] },
+    unificado: { rotulo: 'Solo descoberto (%) + Plantas indesejáveis (%)', faixas: ['≤ 20', '(20 – 40)', '(40 – 60)', '(≥ 60)'] }
+  };
+  function classeCrescente(v, a, b, c, fFechado) { // maior valor = mais degradado
+    if (v <= a) return 0; if (v <= b) return 1;
+    if (fFechado ? v < c : v <= c) return 2; return 3;
+  }
+  function classificarPasto(desej, indes, solo) {
+    var d = +desej, i = +indes, s = +solo, erros = [];
+    var vals = [['Plantas desejáveis', desej], ['Plantas indesejáveis', indes], ['Solo descoberto', solo]];
+    vals.forEach(function (x) {
+      var v = x[1];
+      if (v === '' || v === null || v === undefined || !isFinite(+v)) erros.push(x[0] + ': informe um número.');
+      else if (+v < 0) erros.push(x[0] + ': não pode ser negativo.');
+      else if (+v > 100) erros.push(x[0] + ': não pode passar de 100 %.');
+    });
+    var soma = d + i + s;
+    if (!erros.length && Math.abs(soma - 100) > 0.05) erros.push('A soma dos três indicadores deve ser 100 % (agora: ' + (Math.round(soma * 10) / 10).toString().replace('.', ',') + ' %).');
+    if (erros.length) return { valido: false, erros: erros, soma: soma };
+    var por = {
+      solo: classeCrescente(s, 10, 20, 30, false),
+      indes: classeCrescente(i, 10, 20, 30, false),
+      desej: d >= 80 ? 0 : d >= 60 ? 1 : d > 40 ? 2 : 3,
+      unificado: classeCrescente(s + i, 20, 40, 60, true)
+    };
+    var pior = Math.max(por.solo, por.indes, por.desej);
+    return { valido: true, erros: [], soma: soma, classe: por.unificado, nivel: NIVEIS_DEGRADACAO[por.unificado],
+      porIndicador: por, piorIndicador: pior, desej: d, indes: i, solo: s };
+  }
+
   var CONSUMO_ESTRATEGIA = [null, null, 0.3, 0.5];
   var TABELA_PASTO = [
     [0.400, 0.483, 0.539, 0.712],
@@ -21,7 +83,7 @@
   function loteExemplo() {
     return {
       nome: 'Lote exemplo – Garrotes 160 cab',
-      sexo: 'M', categoria: 'garrote', nAnimais: 160, pesoInicialKg: 210,
+      sexo: 'M', categoria: 'Garrote', nAnimais: 160, pesoInicialKg: 210,
       dataInicial: '2024-05-01', dataFinal: '2025-12-02', areaHa: 10,
       precoArrobaEntrada: 320, precoArrobaSaida: 300, custoTerraHaMes: 31.3,
       sanitarioCab: 10, maoObraDia: 20,
@@ -55,7 +117,7 @@
     r.periodoMeses = r.periodoDias / 30;                                 // H9
 
     var fases = L.fases.map(function (f) {
-      return { dias: Math.max(0, Math.round(num(f.dias))), cpv: num(f.consumoPctPV), gmd: num(f.gmd), custo: num(f.custoSupKg) };
+      return { ativa: faseAtiva(f), dias: diasFase(f), cpv: num(f.consumoPctPV), gmd: num(f.gmd), custo: num(f.custoSupKg) };
     });
     var N = fases.reduce(function (s, f) { return s + f.dias; }, 0);
     r.diasFases = N;
@@ -87,7 +149,7 @@
       var ganho = ultimo - (pI + acumGanho);                             // H13...
       acumGanho += ganho; pesoRef = ultimo;
       return {
-        nome: NOMES_FASES[k], dias: f.dias, inicio: pf.inicio, fim: pf.fim,
+        nome: NOMES_FASES[k], ativa: f.ativa, dias: f.dias, inicio: pf.inicio, fim: pf.fim,
         consSupCab: pf.consCab, consSupLote: pf.consLote,                // E12.., H12..
         ganho: ganho, pesoFinal: ultimo, gmd: f.gmd,
         custoSup: f.custo * pf.consLote                                  // K13..
@@ -119,8 +181,9 @@
 
   function faseDoDia(L, dia) {
     var acc = 0;
-    for (var k = 0; k < L.fases.length; k++) { acc += Math.round(num(L.fases[k].dias)); if (dia <= acc) return k; }
-    return L.fases.length - 1;
+    var ult = L.fases.length - 1;
+    for (var k = 0; k < L.fases.length; k++) { if (!diasFase(L.fases[k])) continue; ult = k; acc += diasFase(L.fases[k]); if (dia <= acc) return k; }
+    return ult;
   }
 
   function validar(L, r) {
@@ -131,7 +194,9 @@
     ['nAnimais', 'pesoInicialKg', 'areaHa', 'precoArrobaEntrada', 'precoArrobaSaida', 'custoTerraHaMes', 'sanitarioCab', 'maoObraDia'].forEach(function (c) {
       if (num(L[c]) < 0) err.push('Valores negativos não são permitidos.');
     });
+    if (!L.fases.some(faseAtiva)) err.push('Selecione pelo menos uma fase de produção.');
     L.fases.forEach(function (f, k) {
+      if (!faseAtiva(f)) return;
       if (num(f.consumoPctPV) < 0 || num(f.gmd) < 0 || num(f.custoSupKg) < 0 || num(f.dias) < 0) err.push('Valores negativos não são permitidos.');
       if (num(f.consumoPctPV) > 3) av.push('Período ' + (k + 1) + ': consumo acima de 3% do peso vivo.');
       if (num(f.gmd) > 2) av.push('Período ' + (k + 1) + ': GMD acima de 2 kg/dia.');
@@ -184,7 +249,9 @@
 
   return {
     ARROBA: ARROBA, NOMES_FASES: NOMES_FASES, QUALIDADES: QUALIDADES, ESTRATEGIAS: ESTRATEGIAS,
-    CONSUMO_ESTRATEGIA: CONSUMO_ESTRATEGIA, TABELA_PASTO: TABELA_PASTO,
+    CONSUMO_ESTRATEGIA: CONSUMO_ESTRATEGIA, CATEGORIAS: CATEGORIAS, normalizarCategoria: normalizarCategoria,
+    OPCOES_DIAS: OPCOES_DIAS, faseAtiva: faseAtiva, diasFase: diasFase,
+    NIVEIS_DEGRADACAO: NIVEIS_DEGRADACAO, CLASSES_QUADRO: CLASSES_QUADRO, LIMITES_DEGRADACAO: LIMITES_DEGRADACAO, classificarPasto: classificarPasto, TABELA_PASTO: TABELA_PASTO,
     loteExemplo: loteExemplo, calcular: calcular, validar: validar, faseDoDia: faseDoDia,
     calcularPesagens: calcularPesagens, statusGmd: statusGmd, parseData: parseData, diasEntre: diasEntre
   };
