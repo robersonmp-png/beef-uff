@@ -44,3 +44,4 @@ Alternativa: PWABuilder (pwabuilder.com) gera o pacote Android a partir da URL h
 - Logotipo: silhueta de Nelore em traço branco no cabeçalho.
 - Datas e área: fases marcáveis e durações por toque (várias somadas); só as fases marcadas entram nos cálculos e na Suplementação por fase.
 - Nova aba Pasto → Degradação do pasto: classificação pelo quadro "Limites mínimos e máximos de cada classe" (Martins et al., Embrapa, 2026), avaliações salvas e referência técnica.
+- Logos UFF + NEEPPP sempre juntos (cabeçalho: UFF branco, NEEPPP original; Sobre: ambos originais). Sobre com responsáveis técnicos. Modo técnico permanente (sem seletor de modo); tema sem "Automático" (padrão Claro).
