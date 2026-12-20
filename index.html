@@ -83,6 +83,9 @@ label.f>span{display:flex;align-items:center;gap:6px;font-weight:700;font-size:1
 .chip{display:inline-flex;align-items:center;gap:6px;border-radius:999px;padding:2px 10px;font-size:13px;font-weight:800;background:var(--fc);color:light-dark(#1F2421,#fff)}
 .lote{display:block;width:100%;text-align:start;border:0;background:var(--card);border-radius:16px;box-shadow:var(--sh);padding:14px 16px;margin-bottom:12px}
 .lote .t{font-size:18px;font-weight:800}
+.lotew{position:relative}.lotew .lote{padding-right:60px}
+.lotew .del{position:absolute;top:10px;right:10px;width:44px;height:44px;border-radius:12px;border:1px solid var(--line);background:var(--card);color:var(--neg);display:grid;place-items:center}
+.alerta{width:84px;height:84px;border-radius:50%;background:var(--neg);color:#fff;display:grid;place-items:center;margin:4px auto 12px;font-size:52px;font-weight:900;line-height:1;box-shadow:0 0 0 10px light-dark(#FDECEA,#3B1A1A)}
 .lote .m{color:var(--mut);font-size:14px;font-weight:600}
 .lote .r{font-size:24px;font-weight:800}
 .empty{text-align:center;padding:30px 10px;color:var(--mut)}
@@ -554,6 +557,15 @@ async function conectarNuvem() {
 function toast(t) { const d = document.createElement('div'); d.className = 'toast'; d.setAttribute('role', 'status'); d.textContent = t; document.body.append(d); setTimeout(() => d.remove(), 2400); }
 function sheet(html) { $('#ov').innerHTML = `<div class="sheet" id="sh"><div role="dialog" aria-modal="true">${html}<p><button class="btn" data-x="close">Fechar</button></p></div></div>`; $('#sh [data-x=close]').focus(); }
 function fecharSheet() { $('#ov').innerHTML = ''; }
+// Exclusão de lote: aviso com exclamação pedindo confirmação.
+function confirmarExclusao(L) {
+  $('#ov').innerHTML = `<div class="sheet" id="sh"><div role="alertdialog" aria-modal="true" aria-labelledby="exT" style="text-align:center">
+  <div class="alerta" aria-hidden="true">!</div><h3 id="exT" style="font-size:22px">Tem certeza que deseja excluir o lote?</h3>
+  <p style="font-weight:800;font-size:18px;margin:4px 0">${esc(L.nome)}</p><p class="muted">Todos os dados e as pesagens deste lote serão apagados. Essa ação não pode ser desfeita.</p>
+  <div class="g2" style="margin-top:14px"><button class="btn ghost" data-x="close">Cancelar</button><button class="btn" style="background:var(--neg)" id="cy">Sim, excluir</button></div></div></div>`;
+  $('#sh [data-x=close]').focus();
+  $('#cy').onclick = () => { fecharSheet(); S.lotes = S.lotes.filter(l => l.id !== L.id); sujos.add(L.id); salvar(); if (V.lote === L.id) V.lote = null; render(); toast('Lote excluído'); };
+}
 function confirmar(txt, fn) {
   $('#ov').innerHTML = `<div class="sheet" id="sh"><div role="dialog" aria-modal="true"><h3>${esc(txt)}</h3><div class="row"><button class="btn danger" id="cy">Sim, confirmar</button><button class="btn ghost" data-x="close">Cancelar</button></div></div></div>`;
   $('#cy').onclick = () => { fecharSheet(); fn(); };
@@ -709,10 +721,10 @@ function telaLotes() {
   if (!S.lotes.length) return `<div class="empty">${ilustra()}<h2>Nenhum lote ainda</h2><p>Toque em <b>+</b> para começar.</p></div>`;
   return S.lotes.map(L => {
     const r = C.calcular(L);
-    return `<button class="lote" data-open="${esc(L.id)}"><div class="row" style="justify-content:space-between;align-items:flex-start"><div style="flex:1;min-width:180px">
+    return `<div class="lotew"><button class="lote" data-open="${esc(L.id)}"><div class="row" style="justify-content:space-between;align-items:flex-start"><div style="flex:1;min-width:180px">
     <div class="t">${esc(L.nome)}</div><div class="m">${ic('boi', 'i')} ${fmt(+L.nAnimais, 0)} cab · ${esc(L.categoria)} · ${L.sexo === 'F' ? 'fêmeas' : 'machos'}</div>
     <div class="m">${dBR(L.dataInicial)} a ${dBR(L.dataFinal)}</div></div>${spark(r)}</div>
-    <div class="row" style="justify-content:space-between;margin-top:6px"><span class="r">${resLiq(r.resultadoLiquido)}</span><span class="m">${fmt(r.pesoInicialArroba * 30, 2)} → ${fmt(r.pesoFinalKg, 2)} kg</span></div></button>`;
+    <div class="row" style="justify-content:space-between;margin-top:6px"><span class="r">${resLiq(r.resultadoLiquido)}</span><span class="m">${fmt(r.pesoInicialArroba * 30, 2)} → ${fmt(r.pesoFinalKg, 2)} kg</span></div></button><button class="del" data-dellote="${esc(L.id)}" aria-label="Excluir o lote ${esc(L.nome)}">${ic('trash')}</button></div>`;
   }).join('') + `<p class="muted" style="font-size:14px">O "Lote exemplo" traz os valores padrão da planilha.</p>`;
 }
 function ilustra() {
@@ -733,6 +745,7 @@ function telaLote() {
   const L = lote(V.lote); if (!L) { V.lote = null; return telaLotes(); }
   topo(L.nome, 'home', `<button class="ib" data-x="menu" aria-label="Opções do lote">⋯</button>`);
   const subs = [['resumo', 'Resumo'], ['protocolo', 'Protocolo nutricional'], ['fin', 'Financeiro'], ['dados', 'Editar dados']];
+  if (V.sub === 'final') return subFinal(L, C.calcular(L));
   if (!subs.find(s => s[0] === V.sub)) V.sub = 'resumo';
   const tabs = `<div class="tabs" role="tablist">${subs.map(s => `<button role="tab" aria-selected="${V.sub === s[0]}" data-sub="${s[0]}">${s[1]}</button>`).join('')}</div>
 `;
@@ -743,7 +756,8 @@ function tile(l, v, s, icn, k) { return `<div class="tile"><div class="l">${icn 
 function subResumo(L, r) {
   const v = C.validar(L, r), neg = r.resultadoLiquido < 0;
   const pm = C.calcularPesagens(L).colunas.filter(c => ok(c.media)).map(c => ({ x: c.dia + 1, y: c.media }));
-  return `${v.erros.map(e => `<div class="error">${esc(e)}</div>`).join('')}${v.avisos.map(e => `<div class="warn">${esc(e)}</div>`).join('')}
+  return `<button class="btn" style="width:100%;margin-bottom:14px;background:linear-gradient(135deg,#25B33A,#178A26)" data-x="final">${ic('pdf')}Relatório Final</button>
+  ${v.erros.map(e => `<div class="error">${esc(e)}</div>`).join('')}${v.avisos.map(e => `<div class="warn">${esc(e)}</div>`).join('')}
   <div class="hero ${neg ? 'neg' : ''}"><div class="l">Resultado líquido do lote${neg ? ' (prejuízo)' : ''}</div><div class="v">${brl(r.resultadoLiquido)}</div>
   <div class="row"><span>${brl(r.resultadoCab)} por cabeça</span><span>${brl(r.resultadoHa)} por hectare</span></div></div>
   <div class="grid">
@@ -757,12 +771,15 @@ function subResumo(L, r) {
   <div class="card"><h2>${ic('cocho')}GMD e consumo por fase</h2><div class="scroll"><table><thead><tr><th>Fase</th><th>GMD<br>kg/dia</th><th>Consumo<br>% P.V.</th><th>Ganho<br>kg</th></tr></thead><tbody>
   ${r.fases.map((f, k) => !f.ativa ? '' : `<tr><td><span class="chip" style="--fc:${FCOR[k]}">P${k + 1}</span> <span class="muted">${FCURTO[k]}</span></td><td>${fmt(f.gmd, 2)}</td><td>${fmt(+L.fases[k].consumoPctPV, 2)}</td><td>${fmt(f.ganho, 2)}</td></tr>`).join('')}</tbody></table></div></div>`;
 }
-function subProtocolo(L, r) {
+function cardPlano(L, r) {
   return `<div class="card"><h2>${ic('cocho')}Protocolo nutricional do período</h2>
   <p class="muted" style="margin-top:0">${dBR(L.dataInicial)} a ${dBR(L.dataFinal)} · ${fmt(r.diasFases, 0)} dias · ${fmt(+L.nAnimais, 0)} cabeças</p>
   <div class="scroll"><table><thead><tr><th>Período</th><th>Dias</th><th>% P.V.</th><th>GMD<br>kg/dia</th><th>Consumo<br>kg/cab</th><th>Consumo<br>kg/lote</th><th>Ganho<br>kg</th><th>Custo<br>R$</th></tr></thead><tbody>
   ${r.fases.map((f, k) => !f.ativa ? '' : `<tr><td><span class="chip" style="--fc:${FCOR[k]}">P${k + 1}</span> <span class="muted">${FCURTO[k]}</span></td><td>${fmt(f.dias, 0)}</td><td>${fmt(+L.fases[k].consumoPctPV, 2)}</td><td>${fmt(f.gmd, 2)}</td><td>${fmt(f.consSupCab, 2)}</td><td>${fmt(f.consSupLote, 2)}</td><td>${fmt(f.ganho, 2)}</td><td>${fmt(f.custoSup, 2)}</td></tr>`).join('')}</tbody>
-  <tfoot><tr><td>Total</td><td>${fmt(r.diasFases, 0)}</td><td></td><td>${fmt(r.gmdMedio, 2)}</td><td>${fmt(r.totalCab, 2)}</td><td>${fmt(r.totalLote, 2)}</td><td>${fmt(r.pesoFinalKg - +L.pesoInicialKg, 2)}</td><td>${fmt(r.custoTotalSuplemento, 2)}</td></tr></tfoot></table></div></div>
+  <tfoot><tr><td>Total</td><td>${fmt(r.diasFases, 0)}</td><td></td><td>${fmt(r.gmdMedio, 2)}</td><td>${fmt(r.totalCab, 2)}</td><td>${fmt(r.totalLote, 2)}</td><td>${fmt(r.pesoFinalKg - +L.pesoInicialKg, 2)}</td><td>${fmt(r.custoTotalSuplemento, 2)}</td></tr></tfoot></table></div></div>`;
+}
+function subProtocolo(L, r) {
+  return `${cardPlano(L, r)}
   ${subFases(L, r)}${subDiaria(L, r)}`;
 }
 function subFases(L, r) {
@@ -772,8 +789,11 @@ function subFases(L, r) {
   <div class="grid">${tile('Consumo por cabeça', fmt(f.consSupCab, 2) + ' kg', fmt(+L.fases[k].consumoPctPV, 2) + ' % P.V.', 'cocho', 'consumo')}
   ${tile('Consumo do lote', fmt(f.consSupLote, 2) + ' kg', fmt(f.consSupLote / 1000, 2) + ' t', 'cocho')}
   ${tile('Ganho na fase (kg)', fmt(f.ganho, 2) + ' kg', 'GMD ' + fmt(f.gmd, 2) + ' kg/dia · chega a ' + fmt(f.pesoFinal, 2) + ' kg', 'graf', 'ganho')}
-  ${tile('Custo do suplemento', brl(f.custoSup), brl(+L.fases[k].custoSupKg) + '/kg', 'moeda', 'custoSup')}</div></div>`).join('') +
-  `<div class="card"><h2>${ic('moeda')}Custo de suplemento por fase</h2><div class="bars">${r.fases.map((f, k) => !f.ativa ? '' : `<div class="b"><span>P${k + 1} ${FCURTO[k]}</span><div class="tr"><div class="fl" style="width:${f.custoSup / mx * 100}%;background:${FCOR[k]}"></div></div><span>${brl(f.custoSup)}</span></div>`).join('')}</div>
+  ${tile('Custo do suplemento', brl(f.custoSup), brl(+L.fases[k].custoSupKg) + '/kg', 'moeda', 'custoSup')}</div></div>`).join('') + cardCustoFase(L, r);
+}
+function cardCustoFase(L, r) {
+  const mx = Math.max(...r.fases.map(f => f.custoSup), 1);
+  return `<div class="card"><h2>${ic('moeda')}Custo de suplemento por fase</h2><div class="bars">${r.fases.map((f, k) => !f.ativa ? '' : `<div class="b"><span>P${k + 1} ${FCURTO[k]}</span><div class="tr"><div class="fl" style="width:${f.custoSup / mx * 100}%;background:${FCOR[k]}"></div></div><span>${brl(f.custoSup)}</span></div>`).join('')}</div>
   ${ro('Total do suplemento', brl(r.custoTotalSuplemento))}</div>`;
 }
 function subDiaria(L, r) {
@@ -800,6 +820,33 @@ function subFin(L, r) {
   ${ro('Suplemento', brl(r.custoTotalSuplemento))}${ro('Despesas totais do lote', brl(r.despesasTotaisLote), 'despesas')}${ro('Custo total da operação', brl(r.custoTotalOperacao), 'custoOp')}
   ${ro('Venda por animal', brl(r.precoVendaCab), 'venda')}${ro('Venda do lote', brl(r.precoVendaLote))}
   ${ro('Custo por @ produzida', brl(r.despesasTotaisLote / r.producaoArrobaLote))}</div>`;
+}
+function subFinal(L, r) {
+  topo('Relatório Final', 'resumolote');
+  const neg = r.resultadoLiquido < 0, pm = C.calcularPesagens(L).colunas.filter(c => ok(c.media)).map(c => ({ x: c.dia + 1, y: c.media }));
+  const it = [['Compra dos animais', r.precoCompraLote, 'var(--sec)'], ['Suplemento', r.custoTotalSuplemento, 'var(--yel)'], ['Terra', r.custoTerra, 'var(--f2)'], ['Sanitário', r.custoSanitario, 'var(--f3)'], ['Mão de obra', r.custoMaoObra, 'var(--f4)']];
+  const rc = [['Receita', r.precoVendaLote, 'var(--grn)'], ['Custo total', r.custoTotalOperacao, 'var(--sec)'], ['Resultado', r.resultadoLiquido, neg ? 'var(--neg)' : 'var(--pri)']], mx = Math.max(...rc.map(x => Math.abs(x[1])), 1);
+  return `<div class="card" style="display:flex;gap:14px;align-items:center;flex-wrap:wrap"><img src="${LOGO}" alt="BEEF$MART" style="width:84px;height:auto">
+  <div style="flex:1;min-width:200px"><h2 style="margin:0">${esc(L.nome)}</h2><p class="muted" style="margin:2px 0 0;font-weight:600">${dBR(L.dataInicial)} a ${dBR(L.dataFinal)} · ${fmt(r.periodoDias, 0)} dias · ${fmt(+L.nAnimais, 0)} cabeças · ${esc(L.categoria)} · ${fmt(+L.areaHa, 2)} ha</p></div>
+  <button class="btn" data-x="relfinal">${ic('pdf')}Baixar PDF</button></div>
+  <div class="hero ${neg ? 'neg' : ''}"><div class="l">Resultado líquido do lote${neg ? ' (prejuízo)' : ''}</div><div class="v">${brl(r.resultadoLiquido)}</div>
+  <div class="row"><span>${brl(r.resultadoCab)} por cabeça</span><span>${brl(r.resultadoHa)} por hectare</span><span>${pct(r.rendMensal)} ao mês</span></div></div>
+  <h2 style="display:flex;gap:8px;align-items:center">${ic('cocho')}Plano nutricional</h2>
+  <div class="grid">${tile('Peso final', fmt(r.pesoFinalKg, 2) + ' kg', 'início ' + fmt(+L.pesoInicialKg, 2) + ' kg', 'balanca')}
+  ${tile('GMD médio', fmt(r.gmdMedio, 2) + ' kg/dia', 'média ponderada pelos dias das fases', 'graf')}
+  ${tile('Produção de arrobas', fmt(r.producaoArrobaLote, 2) + ' @', fmt(r.producaoArrobaCab, 2) + ' @/cab · ' + fmt(r.produtividadeArrobaHa, 2) + ' @/ha', 'graf')}
+  ${tile('Suplemento total', fmt(r.totalLote, 2) + ' kg', brl(r.custoTotalSuplemento), 'cocho')}</div>
+  <div style="margin-top:14px">${cardPlano(L, r)}</div>
+  <div class="card"><h2>${ic('graf')}Curva de peso vivo</h2>${curva(L, r, pm)}<div class="leg">${r.fases.map((f, k) => !f.ativa ? '' : `<span class="chip" style="--fc:${FCOR[k]}">P${k + 1} ${FCURTO[k]}</span>`).join('')}</div></div>
+  ${cardCustoFase(L, r)}
+  <h2 style="display:flex;gap:8px;align-items:center;margin-top:20px">${ic('moeda')}Financeiro</h2>
+  <div class="grid">${tile('Receita (venda do lote)', brl(r.precoVendaLote), brl(r.precoVendaCab) + ' por animal', 'moeda')}
+  ${tile('Custo total da operação', brl(r.custoTotalOperacao), 'despesas ' + brl(r.despesasTotaisLote) + ' + compra', 'moeda')}
+  ${tile('Rendimento do capital', pct(r.rendPeriodo), pct(r.rendMensal) + ' ao mês', 'graf')}
+  ${tile('Custo por @ produzida', brl(r.despesasTotaisLote / r.producaoArrobaLote), 'despesas ÷ @ produzidas', 'moeda')}</div>
+  <div class="card" style="margin-top:14px"><h2>${ic('moeda')}Composição dos custos</h2>${rosca(it)}</div>
+  <div class="card"><h2>${ic('graf')}Receita × custo × resultado</h2><div class="bars">${rc.map(([n, v, c]) => `<div class="b"><span>${n}</span><div class="tr"><div class="fl" style="width:${Math.abs(v) / mx * 100}%;background:${c}"></div></div><span>${brl(v)}</span></div>`).join('')}</div></div>
+  <div class="row" style="justify-content:space-between;margin-bottom:20px"><button class="btn ghost" data-x="resumolote">${ic('back')}Voltar ao resumo</button><button class="btn" data-x="relfinal">${ic('pdf')}Baixar PDF</button></div>`;
 }
 function subDados(L) {
   return `<p class="muted">Campos em amarelo são editáveis. Os resultados mudam na hora.</p><div id="o-live"></div>${secaoCustos(L)}${secaoAnimais(L)}${secaoDatas(L)}<h2>${ic('cocho')}Suplementação por fase</h2>${secaoFases(L)}`;
@@ -947,16 +994,6 @@ function csvPes(L) {
   const h = ['Brinco', ...P.colunas.flatMap(c => [`${dBR(c.data)} kg`, `${dBR(c.data)} @`, `${dBR(c.data)} GMD`])];
   return '﻿' + [h.join(';'), ...P.linhas.map(l => [l.brinco.replace(/;/g, ','), ...l.cel.flatMap(c => c ? [csvN(c.kg), csvN(c.arroba), csvN(c.gmd)] : ['', '', ''])].join(';'))].join('\n');
 }
-function relatorio(L) {
-  const r = C.calcular(L);
-  const tr = (a, b) => `<tr><td>${a}</td><td style="text-align:right">${b}</td></tr>`;
-  return `<!DOCTYPE html><html lang="pt-BR"><meta charset="utf-8"><title>Relatório – ${esc(L.nome)}</title><style>body{font:14px/1.4 Arial,sans-serif;max-width:760px;margin:24px auto;color:#1F2421}h1{color:#2E7D32}table{border-collapse:collapse;width:100%;margin-bottom:16px}td,th{border-bottom:1px solid #ddd;padding:5px}th{text-align:left;background:#F1F0EC}</style>
-  <h1>BEEF$MART – ${esc(L.nome)}</h1><p>${fmt(+L.nAnimais, 0)} cabeças · ${esc(L.categoria)} · ${dBR(L.dataInicial)} a ${dBR(L.dataFinal)} (${r.periodoDias} dias) · ${fmt(+L.areaHa, 2)} ha</p>
-  <h2>Resultado</h2><table>${r.resultadoLiquido < 0 ? `<tr><td>Resultado líquido</td><td style="text-align:right;background:#C62828;color:#fff;font-weight:bold">${brl(r.resultadoLiquido)}</td></tr>` : tr('Resultado líquido', brl(r.resultadoLiquido))}${tr('Por cabeça / por hectare', brl(r.resultadoCab) + ' / ' + brl(r.resultadoHa))}${tr('Rendimento do capital (período / mensal)', pct(r.rendPeriodo) + ' / ' + pct(r.rendMensal))}${tr('Peso inicial → final', fmt(+L.pesoInicialKg, 2) + ' → ' + fmt(r.pesoFinalKg, 2) + ' kg (' + fmt(r.pesoFinalArroba, 2) + ' @)')}${tr('GMD médio', fmt(r.gmdMedio, 2) + ' kg/dia')}${tr('Produção de @', fmt(r.producaoArrobaCab, 2) + ' @/cab · ' + fmt(r.producaoArrobaLote, 2) + ' @/lote · ' + fmt(r.produtividadeArrobaHa, 2) + ' @/ha')}</table>
-  <h2>Fases</h2><table><tr><th>Fase</th><th>Dias</th><th>% P.V.</th><th>GMD</th><th>Consumo/cab</th><th>Consumo/lote</th><th>Ganho</th><th>Custo</th></tr>${r.fases.map((f, k) => !f.ativa ? '' : `<tr><td>P${k + 1} ${esc(f.nome)}</td><td>${f.dias}</td><td>${fmt(+L.fases[k].consumoPctPV, 2)}</td><td>${fmt(f.gmd, 2)}</td><td>${fmt(f.consSupCab, 2)} kg</td><td>${fmt(f.consSupLote, 2)} kg</td><td>${fmt(f.ganho, 2)} kg</td><td>${brl(f.custoSup)}</td></tr>`).join('')}</table>
-  <h2>Financeiro</h2><table>${tr('Compra dos animais', brl(r.precoCompraLote))}${tr('Suplemento', brl(r.custoTotalSuplemento))}${tr('Terra', brl(r.custoTerra))}${tr('Sanitário', brl(r.custoSanitario))}${tr('Mão de obra', brl(r.custoMaoObra))}${tr('Despesas totais do lote', brl(r.despesasTotaisLote))}${tr('Custo total da operação', brl(r.custoTotalOperacao))}${tr('Venda do lote', brl(r.precoVendaLote))}</table>
-  <p style="color:#666">Gerado pelo BEEF$MART em ${new Date().toLocaleDateString('pt-BR')}. Baseado na planilha do Prof. D. Sc. Wagner Pessanha Tamy, UFF. Para PDF, abra no navegador e use Imprimir → Salvar como PDF.</p></html>`;
-}
 
 /* ---------- PDF (gerador próprio, funciona sem internet) ---------- */
 // Larguras das fontes Helvetica e Helvetica-Bold (1/1000 em), caracteres 32 a 126.
@@ -1010,6 +1047,7 @@ function novoPdf() {
     ret(x, y, w, h, cor) { cur.push(`${pdfCor(cor)} rg ${x.toFixed(2)} ${(H - y - h).toFixed(2)} ${w.toFixed(2)} ${h.toFixed(2)} re f`); },
     linha(x1, y1, x2, y2, cor = '#D9D4C7', lw = 0.5) { cur.push(`${pdfCor(cor)} RG ${lw} w ${x1.toFixed(2)} ${(H - y1).toFixed(2)} m ${x2.toFixed(2)} ${(H - y2).toFixed(2)} l S`); },
     imagem(x, y, w, h) { cur.push(`q ${w.toFixed(2)} 0 0 ${h.toFixed(2)} ${x.toFixed(2)} ${(H - y - h).toFixed(2)} cm /Im1 Do Q`); },
+    caminho(pts, cor, lw = 1.5) { if (pts.length < 2) return; cur.push(`${pdfCor(cor)} RG ${lw} w 1 J 1 j ` + pts.map((p, i) => `${p[0].toFixed(2)} ${(H - p[1]).toFixed(2)} ${i ? 'l' : 'm'}`).join(' ') + ' S'); },
     paginas: () => pags,
     gerar(img) {
       const ob = [], np = pags.length, base = img ? 6 : 5;
@@ -1109,6 +1147,118 @@ async function pdfDiaria(L) {
   } catch (e) { console.error(e); toast('Não foi possível gerar o PDF'); }
 }
 
+// Relatório Final do lote (PDF): resumo numérico e gráfico do plano nutricional e do financeiro.
+async function pdfRelatorio(L) {
+  if (!L) return;
+  toast('Gerando o Relatório Final…');
+  try {
+    const r = C.calcular(L), P = novoPdf(), M = 36, NAVY = '#0A2E5C', GRN = '#1E9E2E', RED = '#C62828', MUT = '#5E655F', TW = P.W - 2 * M;
+    let img = null; try { img = await pdfJpeg(LOGO, 420); } catch (e) {}
+    const faixa = () => { P.ret(0, 0, P.W, 6, NAVY); P.ret(0, 6, P.W, 2, GRN); };
+    const secao = (y, t) => { P.texto(M, y, t, { sz: 13, b: 1, cor: NAVY }); P.ret(M, y + 5, 28, 2, GRN); return y + 18; };
+    const at = r.fases.map((f, k) => [f, k]).filter(([f]) => f.ativa);
+    const tabela = (y, cols, linhas, rodape) => {
+      P.ret(M, y, TW, 26, NAVY); let x = M;
+      cols.forEach(c => { const ls = c.t.split('\n'); ls.forEach((t, i) => P.texto(c.al === 'l' ? x + 4 : x + c.w - 4, ls.length === 1 ? y + 16 : y + 11 + i * 10, t, { sz: 8, b: 1, cor: '#FFFFFF', al: c.al === 'l' ? 'l' : 'r' })); x += c.w; });
+      y += 26;
+      const lin = (vals, o) => {
+        if (o.fundo) P.ret(M, y, TW, 15, o.fundo); let x = M;
+        cols.forEach((c, i) => { const v = vals[i];
+          if (v && typeof v === 'object') { P.ret(x + 4, y + 4.5, 6, 6, v.cor); P.texto(x + 14, y + 10.5, v.t, { sz: 8.5, b: o.b }); }
+          else P.texto(c.al === 'l' ? x + 4 : x + c.w - 4, y + 10.5, v ?? '', { sz: 8.5, b: o.b, al: c.al === 'l' ? 'l' : 'r', cor: o.cor && i === vals.length - 1 ? o.cor : undefined });
+          x += c.w; });
+        P.linha(M, y + 15, M + TW, y + 15, '#E6E1D6', 0.4); y += 15;
+      };
+      linhas.forEach((v, i) => lin(v, { fundo: i % 2 ? '#F6F4EE' : null }));
+      (rodape || []).forEach(v => lin(v, { fundo: '#E8EEF7', b: 1 }));
+      return y;
+    };
+    const kpi = (x, y, w, rot, val, sub, cor) => {
+      P.ret(x, y, w, 52, '#F3F6FB'); P.ret(x, y, 3, 52, cor || NAVY);
+      P.texto(x + 10, y + 14, rot, { sz: 8, b: 1, cor: MUT });
+      P.texto(x + 10, y + 32, val, { sz: 14, b: 1, cor: cor || NAVY });
+      if (sub) P.texto(x + 10, y + 45, sub, { sz: 7.5, cor: MUT });
+    };
+
+    // ---------- página 1: plano nutricional ----------
+    P.pagina(); faixa();
+    const lw = 74, lh = img ? lw * img.h / img.w : 0;
+    if (img) P.imagem(M, 22, lw, lh);
+    const tx = img ? M + lw + 18 : M;
+    P.texto(tx, 44, 'Relatório Final', { sz: 20, b: 1, cor: NAVY });
+    P.texto(tx, 64, L.nome, { sz: 13, b: 1 });
+    P.texto(tx, 82, `${dBR(L.dataInicial)} a ${dBR(L.dataFinal)} · ${fmt(r.periodoDias, 0)} dias (${fmt(r.periodoMeses, 2)} meses) · ${fmt(+L.nAnimais, 0)} cabeças`, { sz: 10 });
+    P.texto(tx, 96, `${L.categoria || 'Sem categoria'} · ${L.sexo === 'F' ? 'fêmeas' : 'machos'} · área ${fmt(+L.areaHa, 2)} ha · lotação ${fmt(r.lotacaoCabHa, 2)} cab/ha`, { sz: 10 });
+    let y = Math.max(22 + lh, 104) + 14;
+    const neg = r.resultadoLiquido < 0, kw = (TW - 3 * 8) / 4;
+    kpi(M, y, kw, 'RESULTADO LÍQUIDO', brl(r.resultadoLiquido), brl(r.resultadoCab) + '/cab', neg ? RED : GRN);
+    kpi(M + (kw + 8), y, kw, 'RENDIMENTO MENSAL', pct(r.rendMensal), pct(r.rendPeriodo) + ' no período', neg ? RED : NAVY);
+    kpi(M + 2 * (kw + 8), y, kw, 'PESO FINAL', fmt(r.pesoFinalKg, 2) + ' kg', 'início ' + fmt(+L.pesoInicialKg, 2) + ' kg');
+    kpi(M + 3 * (kw + 8), y, kw, 'ARROBAS PRODUZIDAS', fmt(r.producaoArrobaLote, 2) + ' @', fmt(r.producaoArrobaCab, 2) + ' @/cab · ' + fmt(r.produtividadeArrobaHa, 2) + ' @/ha');
+    y += 70;
+    y = secao(y, 'Plano nutricional');
+    y = tabela(y, [{ t: 'Período', w: 118, al: 'l' }, { t: 'Dias', w: 34 }, { t: 'Início', w: 56 }, { t: 'Fim', w: 56 }, { t: '% P.V.', w: 40 }, { t: 'GMD\nkg/dia', w: 42 }, { t: 'Ganho\nkg', w: 48 }, { t: 'Consumo\nkg/lote', w: 64 }, { t: 'Custo\nR$', w: 65.28 }],
+      at.map(([f, k]) => [{ t: `P${k + 1} ${FCURTO[k]}`, cor: PDF_FC[k] }, fmt(f.dias, 0), dBR(isoAdd(L.dataInicial, f.inicio - 1)), dBR(isoAdd(L.dataInicial, f.fim - 1)), fmt(+L.fases[k].consumoPctPV, 2), fmt(f.gmd, 2), fmt(f.ganho, 2), fmt(f.consSupLote, 2), fmt(f.custoSup, 2)]),
+      [['Total', fmt(r.diasFases, 0), '', '', '', fmt(r.gmdMedio, 2), fmt(r.pesoFinalKg - +L.pesoInicialKg, 2), fmt(r.totalLote, 2), fmt(r.custoTotalSuplemento, 2)]]);
+    y += 22;
+    // curva de peso vivo com as fases ao fundo
+    y = secao(y, 'Curva de peso vivo (kg)');
+    const d = r.diario, gx = M + 34, gw = TW - 40, gh = 170, gy = y;
+    if (d.length > 1) {
+      const lo = Math.floor(d[0].peso / 50) * 50, hi = Math.ceil(d[d.length - 1].peso / 50) * 50 || 50, N = d.length;
+      const X = i => gx + (i - 1) / (N - 1) * gw, Y = p => gy + gh - (p - lo) / ((hi - lo) || 1) * gh;
+      r.fases.forEach((f, k) => { if (f.dias) { P.ret(X(f.inicio), gy, Math.max(0.5, X(f.fim) - X(f.inicio)), gh, PDF_FC[k]); P.texto((X(f.inicio) + X(f.fim)) / 2, gy + 12, 'P' + (k + 1), { sz: 8, b: 1, al: 'c' }); } });
+      for (let i = 0; i <= 4; i++) { const v = lo + (hi - lo) * i / 4; P.linha(gx, Y(v), gx + gw, Y(v), '#FFFFFF', 0.6); P.texto(gx - 4, Y(v) + 3, fmt(v, 0), { sz: 7.5, al: 'r', cor: MUT }); }
+      const st = Math.max(1, Math.floor(N / 200)), pts = d.filter((e, i) => i % st === 0 || i === N - 1).map(e => [X(e.dia), Y(e.peso)]);
+      P.caminho(pts, NAVY, 2);
+      P.texto(gx, gy + gh + 12, 'dia 1 · ' + fmt(d[0].peso, 2) + ' kg', { sz: 7.5, cor: MUT });
+      P.texto(gx + gw, gy + gh + 12, 'dia ' + N + ' · ' + fmt(d[N - 1].peso, 2) + ' kg', { sz: 7.5, cor: MUT, al: 'r' });
+    }
+    y = gy + gh + 30;
+    // custo do suplemento por fase (barras)
+    if (y + 30 + at.length * 20 < P.H - 50) {
+      y = secao(y, 'Custo do suplemento por fase');
+      const mx = Math.max(...at.map(([f]) => f.custoSup), 1), bx = M + 110, bw = TW - 110 - 90;
+      at.forEach(([f, k]) => { P.texto(M, y + 10, `P${k + 1} ${FCURTO[k]}`, { sz: 8.5 }); P.ret(bx, y + 2, bw, 11, '#F1F0EC'); P.ret(bx, y + 2, Math.max(1, bw * f.custoSup / mx), 11, PDF_FC[k]); P.texto(M + TW, y + 10, brl(f.custoSup), { sz: 8.5, b: 1, al: 'r' }); y += 18; });
+    }
+
+    // ---------- página 2: financeiro ----------
+    P.pagina(); faixa();
+    P.texto(M, 28, 'BEEF$MART', { sz: 10, b: 1, cor: NAVY }); P.texto(P.W - M, 28, 'Relatório Final · ' + L.nome, { sz: 9, al: 'r', cor: MUT }); P.linha(M, 36, P.W - M, 36);
+    y = secao(58, 'Financeiro');
+    kpi(M, y, kw, 'RECEITA (VENDA)', brl(r.precoVendaLote), brl(r.precoVendaCab) + '/cab');
+    kpi(M + (kw + 8), y, kw, 'CUSTO TOTAL', brl(r.custoTotalOperacao), 'despesas + compra');
+    kpi(M + 2 * (kw + 8), y, kw, 'RESULTADO LÍQUIDO', brl(r.resultadoLiquido), brl(r.resultadoHa) + '/ha', neg ? RED : GRN);
+    kpi(M + 3 * (kw + 8), y, kw, 'CUSTO POR @ PRODUZIDA', brl(r.despesasTotaisLote / r.producaoArrobaLote), 'despesas ÷ @ produzidas');
+    y += 72;
+    y = secao(y, 'Composição dos custos');
+    const it = [['Compra dos animais', r.precoCompraLote, '#8D6E63'], ['Suplemento', r.custoTotalSuplemento, '#F9A825'], ['Terra', r.custoTerra, '#2B8CBE'], ['Sanitário', r.custoSanitario, '#8E6CC9'], ['Mão de obra', r.custoMaoObra, '#4CAF50']];
+    const tot = it.reduce((a, i) => a + Math.max(0, i[1]), 0) || 1;
+    let sx = M; it.forEach(([n, v, c]) => { const w = TW * Math.max(0, v) / tot; if (w > 0) P.ret(sx, y, w, 22, c); sx += w; });
+    y += 34;
+    it.forEach(([n, v, c]) => { P.ret(M, y - 7, 8, 8, c); P.texto(M + 14, y, n, { sz: 9 }); P.texto(M + 330, y, brl(v), { sz: 9, b: 1, al: 'r' }); P.texto(M + 400, y, fmt(Math.max(0, v) / tot * 100, 2) + ' %', { sz: 9, al: 'r', cor: MUT }); y += 15; });
+    y += 14;
+    y = secao(y, 'Receita × custo × resultado');
+    const vals = [['Receita', r.precoVendaLote, GRN], ['Custo total', r.custoTotalOperacao, '#8D6E63'], ['Resultado', r.resultadoLiquido, neg ? RED : NAVY]];
+    const mx2 = Math.max(...vals.map(v => Math.abs(v[1])), 1), bx2 = M + 80, bw2 = TW - 80 - 100;
+    vals.forEach(([n, v, c]) => { P.texto(M, y + 11, n, { sz: 9, b: 1 }); P.ret(bx2, y + 2, Math.max(1, bw2 * Math.abs(v) / mx2), 13, c); P.texto(M + TW, y + 11, brl(v), { sz: 9, b: 1, al: 'r', cor: c }); y += 20; });
+    y += 14;
+    y = secao(y, 'Detalhamento');
+    const det = [['Preço de compra por cabeça', brl(r.precoCompraCab)], ['Compra do lote', brl(r.precoCompraLote)], ['Terra (' + fmt(r.periodoMeses, 2) + ' meses)', brl(r.custoTerra)], ['Protocolo sanitário', brl(r.custoSanitario)], ['Mão de obra (' + fmt(r.periodoDias, 0) + ' dias)', brl(r.custoMaoObra)], ['Suplemento', brl(r.custoTotalSuplemento)], ['Despesas totais do lote', brl(r.despesasTotaisLote)], ['Custo total da operação', brl(r.custoTotalOperacao)], ['Venda por animal', brl(r.precoVendaCab)], ['Venda do lote', brl(r.precoVendaLote)], ['Resultado líquido do lote', brl(r.resultadoLiquido)], ['Resultado por cabeça / por hectare', brl(r.resultadoCab) + ' / ' + brl(r.resultadoHa)], ['Rendimento do capital (período / mensal)', pct(r.rendPeriodo) + ' / ' + pct(r.rendMensal)], ['Preço da @ na entrada / na saída', brl(+L.precoArrobaEntrada) + ' / ' + brl(+L.precoArrobaSaida)]];
+    y = tabela(y, [{ t: 'Item', w: 340, al: 'l' }, { t: 'Valor', w: TW - 340 }], det.slice(0, -4).map(x => x), det.slice(-4).map(x => x));
+
+    // rodapé
+    const pg = P.paginas(), hoje = new Date().toLocaleDateString('pt-BR');
+    pg.forEach((p, i) => {
+      p.push(`${pdfCor('#D9D4C7')} RG 0.5 w ${M} 40 m ${(P.W - M).toFixed(2)} 40 l S`);
+      p.push(`BT /F1 7.5 Tf ${pdfCor(MUT)} rg ${M} 28 Td (${pdfTxt('Gerado pelo BEEF$MART em ' + hoje + ' · UFF / NEEPPP')}) Tj ET`);
+      const t = `Página ${i + 1} de ${pg.length}`;
+      p.push(`BT /F1 7.5 Tf ${pdfCor(MUT)} rg ${(P.W - M - pdfLarg(t) * 7.5).toFixed(2)} 28 Td (${pdfTxt(t)}) Tj ET`);
+    });
+    await baixar('relatorio-final-' + slug(L.nome) + '.pdf', P.gerar(img), 'application/pdf');
+  } catch (e) { console.error(e); toast('Não foi possível gerar o relatório'); }
+}
+
 /* ---------- render ---------- */
 function aplicarTema() { document.documentElement.setAttribute('data-tema', ['claro', 'escuro', 'contraste'].includes(S.cfg.tema) ? S.cfg.tema : 'claro'); }
 function render() {
@@ -1191,6 +1341,7 @@ document.addEventListener('click', e => {
   const d = b.dataset, L = alvoLote();
   if (d.nav) return irPara(d.nav);
   if (d.irpasto) { V.pSub = d.irpasto; return irPara('pasto'); }
+  if (d.dellote) { const X = lote(d.dellote); if (X) confirmarExclusao(X); return; }
   if (d.open) { V.lote = d.open; V.sub = 'resumo'; render(); scrollTo(0, 0); return; }
   if (d.sub) { V.sub = d.sub; render(); return; }
   if (d.psub) { V.pSub = d.psub; render(); scrollTo(0, 0); return; }
@@ -1261,13 +1412,16 @@ document.addEventListener('click', e => {
     ajustar: () => { const r = C.calcular(L); const at = fasesAtivas(L); if (!at.length) return toast('Selecione pelo menos uma fase'); const f = L.fases[at[at.length - 1]]; f.dias = Math.max(0, Math.round(+f.dias) + r.periodoDias - r.diasFases); f.opcoes = []; if (!V.wiz) salvar(L); const y = scrollY; render(); scrollTo(0, y); toast('Última fase ajustada para ' + f.dias + ' dias'); },
     menu: () => sheet(`<h3>${esc(L.nome)}</h3><div style="display:grid;gap:10px">
       <button class="btn sec" data-x="dup">${ic('copy')}Duplicar (comparar cenário)</button>
-      <button class="btn sec" data-x="rel">${ic('down')}Relatório para imprimir/PDF</button>
+      <button class="btn sec" data-x="rel">${ic('pdf')}Relatório Final</button>
       <button class="btn sec" data-x="pdfdiaria">${ic('pdf')}Protocolo nutricional diário (PDF)</button>
       <button class="btn sec" data-x="csvdiaria">${ic('down')}Tabela diária (CSV)</button>
       <button class="btn danger" data-x="del">${ic('trash')}Excluir lote</button></div>`),
     dup: () => { const n = JSON.parse(JSON.stringify(L)); n.id = uid(); n.nome = L.nome + ' (cópia)'; n.criadoEm = Date.now(); S.lotes.push(n); salvar(n); V.lote = n.id; fecharSheet(); render(); toast('Lote duplicado'); },
-    del: () => confirmar(`Excluir "${L.nome}"?`, () => { S.lotes = S.lotes.filter(l => l.id !== L.id); sujos.add(L.id); salvar(); V.lote = null; render(); }),
-    rel: () => baixar('relatorio-' + slug(L.nome) + '.html', relatorio(L), 'text/html'),
+    del: () => confirmarExclusao(L),
+    rel: () => { fecharSheet(); V.sub = 'final'; render(); scrollTo(0, 0); },
+    final: () => { V.sub = 'final'; render(); scrollTo(0, 0); },
+    resumolote: () => { V.sub = 'resumo'; render(); scrollTo(0, 0); },
+    relfinal: () => pdfRelatorio(L),
     csvdiaria: () => baixar('tabela-diaria-' + slug(L.nome) + '.csv', csvDiaria(L), 'text/csv'),
     csvpes: () => { const P = lote(V.pesLote); baixar('pesagens-' + slug(P.nome) + '.csv', csvPes(P), 'text/csv'); },
     pastoreset: () => confirmar('Restaurar a tabela de pasto com os valores da planilha?', () => { S.pasto = C.TABELA_PASTO.map(r => r.slice()); salvar(); render(); }),
