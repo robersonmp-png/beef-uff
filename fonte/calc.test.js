@@ -75,3 +75,10 @@ test('qualidade do pasto: classes do quadro', () => {
   assert.equal(C.classificarPasto(50, 31, 19).porIndicador.indes, 3);
   assert.equal(C.classificarPasto(80, 10, 10).nivel, 'NÃO DEGRADADO');
 });
+
+test('tabela de GMD usa os níveis de degradação', () => {
+  assert.deepEqual(C.QUALIDADES, ['Degradação forte', 'Degradação moderada', 'Degradação leve', 'Não degradado']);
+  assert.equal(C.QUALIDADES[C.qualidadeDaClasse(0)], 'Não degradado');
+  assert.equal(C.QUALIDADES[C.qualidadeDaClasse(3)], 'Degradação forte');
+  assert.equal(C.TABELA_PASTO[C.qualidadeDaClasse(0)][0], 1.0);
+});
