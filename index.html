@@ -129,6 +129,7 @@ tfoot td{font-weight:800;background:var(--lock)}
 #o-live{position:sticky;top:64px;z-index:3}#o-live .hero{padding:10px 16px;margin-bottom:10px;box-shadow:0 4px 14px rgba(0,0,0,.2)}#o-live .hero .v{font-size:28px}#o-live .hero .row{font-size:14px}
 .hide{display:none!important}
 .marca{width:44px;height:44px;flex:none;background:#fff;border-radius:12px;padding:3px;display:block}
+.sobre p.mvv{margin:0 0 14px}.sobre ul.mvv li{font-weight:500}.sobre ul.mvv b{font-weight:800}
 .sobre-logo{display:block;margin:0 auto 14px;width:min(260px,70%);height:auto}
 .sg-q{border:2px solid var(--line);border-radius:16px;padding:12px;margin-bottom:12px}
 .sg-q.on{border-color:var(--grn);box-shadow:0 0 0 1px var(--grn)}
@@ -804,10 +805,8 @@ function subDados(L) {
   return `<p class="muted">Campos em amarelo são editáveis. Os resultados mudam na hora.</p><div id="o-live"></div>${secaoCustos(L)}${secaoAnimais(L)}${secaoDatas(L)}<h2>${ic('cocho')}Suplementação por fase</h2>${secaoFases(L)}`;
 }
 function telaPasto() {
-  topo('Pastagem', 'voltaraj');
-  V.pSub ||= 'gmd';
-  const tabs = `<div class="tabs" role="tablist"><button role="tab" aria-selected="${V.pSub === 'gmd'}" data-psub="gmd">GMD por nível de degradação</button><button role="tab" aria-selected="${V.pSub === 'diag'}" data-psub="diag">Avaliações</button><button role="tab" aria-selected="${V.pSub === 'ref'}" data-psub="ref">Referência técnica</button></div>`;
-  return tabs + (V.pSub === 'gmd' ? telaGmdPasto() : V.pSub === 'ref' ? refTecnica() : diagPasto());
+  topo('Referência técnica', 'voltaraj');
+  return refTecnica();
 }
 const DG_COR = ['dg0', 'dg1', 'dg2', 'dg3'];
 const DG_TXT = ['Pastagem em boas condições. Manter o manejo e monitorar.', 'Início de degradação. Corrigir o manejo (lotação, altura de entrada e saída, adubação de manutenção).', 'Degradação já instalada. Recuperar a pastagem (correção do solo, adubação, controle de plantas indesejáveis).', 'Degradação severa. Avaliar renovação ou reforma da pastagem.'];
@@ -908,14 +907,17 @@ function telaAjustes() {
   topo('Ajustes');
   const temas = [['claro', 'Claro'], ['escuro', 'Escuro'], ['contraste', 'Alto contraste (sol)']];
   return `<div class="card"><h2>Tema</h2><div class="g2">${temas.map(t => `<button class="btn ${S.cfg.tema === t[0] ? '' : 'ghost'}" data-tema="${t[0]}">${t[1]}</button>`).join('')}</div></div>
-  <div class="card"><h2>${ic('capim')}Pastagem</h2><p class="muted" style="margin-top:0;font-size:15px">A avaliação da degradação abre no botão "Sugerir GMD pela qualidade do pasto" de cada fase. Aqui ficam a tabela de GMD, as avaliações salvas e a referência técnica.</p>
-  <div class="row"><button class="btn sec sm" data-irpasto="gmd">GMD por nível de degradação</button><button class="btn sec sm" data-irpasto="diag">Avaliações</button><button class="btn sec sm" data-irpasto="ref">Referência técnica</button></div></div>
+  <div class="card"><h2>${ic('capim')}Pastagem</h2><p class="muted" style="margin-top:0;font-size:15px">A avaliação da degradação abre no botão "Sugerir GMD pela qualidade do pasto" de cada fase.</p>
+  <div class="row"><button class="btn sec sm" data-irpasto="ref">Referência técnica</button></div></div>
   <div class="card"><h2>Unidades</h2><p>Peso em kg · arroba = 30 kg de peso vivo (como na planilha) · valores em R$.</p></div>
   <div class="card"><h2>${ic('down')}Backup</h2><p class="muted" style="font-size:14px">Os dados ficam salvos neste aparelho${db ? ' e na sua conta Claude' : ''}. Faça uma cópia de segurança de vez em quando.</p>
   <div class="row"><button class="btn sec" data-x="backup">${ic('down')}Salvar backup</button><button class="btn sec" data-x="copiar">${ic('copy')}Copiar backup</button>
   <label class="btn ghost" for="rest">Restaurar arquivo</label><input type="file" id="rest" accept=".json,application/json" class="hide"></div></div>
   <div class="card sobre"><h2>Sobre</h2>
   <img class="sobre-logo" src="${LOGO}" alt="BEEF$MART: inteligência nutricional, eficiência econômica">
+  <h3>Missão</h3><p class="mvv">Apoiar produtores, técnicos e estudantes no planejamento da suplementação de bovinos de corte, unindo conhecimento científico e eficiência econômica para promover uma pecuária produtiva, rentável e sustentável.</p>
+  <h3>Visão</h3><p class="mvv">Ser referência como ferramenta técnica gratuita e acessível para a tomada de decisão nutricional na pecuária de corte brasileira, contribuindo para sistemas de produção a pasto mais eficientes e com menor impacto ambiental.</p>
+  <h3>Valores</h3><ul class="mvv">${[['Rigor técnico-científico', 'recomendações baseadas em pesquisa e validadas por especialistas da UFF e do NEEPPP.'], ['Sustentabilidade', 'uso racional das pastagens, recuperação de áreas degradadas e redução de desperdícios.'], ['Eficiência econômica', 'decisões que equilibram desempenho animal e custo de produção.'], ['Responsabilidade', 'compromisso com o bem-estar animal, o ambiente e o produtor.'], ['Acessibilidade', 'informação clara e prática, ao alcance de quem está no campo.'], ['Inovação', 'tecnologia a serviço da pecuária moderna.']].map(v => `<li><b>${v[0]}:</b> ${v[1]}</li>`).join('')}</ul>
   <div class="sobre-logos"><img src="${UFF}" alt="Universidade Federal Fluminense (UFF)"><img src="${NEEPPP}" alt="Núcleo de Ensino, Extensão e Pesquisa em Pecuária e Pastagem (NEEPPP)"></div>
   <p class="nome">BEEF$MART</p><p class="desc">Inteligência nutricional. Eficiência econômica.<br>Planejamento inteligente da suplementação de bovinos de corte.</p>
   <h3>Responsáveis técnicos</h3><ul><li>Prof. D. Sc. Wagner Pessanha Tamy, UFF.</li><li>Prof. D. Sc. Róberson Machado Pimentel, UFF.</li></ul>
