@@ -1,4 +1,4 @@
-# BEEF UFF+ — suplementação de bovinos de corte a pasto
+# BEEF$MART — suplementação de bovinos de corte a pasto
 
 App web para celular (PWA) que reproduz a planilha `app_suplementacao_bov_corte.xlsx`
 (Prof. D. Sc. Wagner Pessanha Tamy, UFF). Interface em português do Brasil.
@@ -45,3 +45,6 @@ Alternativa: PWABuilder (pwabuilder.com) gera o pacote Android a partir da URL h
 - Datas e área: fases marcáveis e durações por toque (várias somadas); só as fases marcadas entram nos cálculos e na Suplementação por fase.
 - Nova aba Pasto → Degradação do pasto: classificação pelo quadro "Limites mínimos e máximos de cada classe" (Martins et al., Embrapa, 2026), avaliações salvas e referência técnica.
 - Logos UFF + NEEPPP sempre juntos (cabeçalho: UFF branco, NEEPPP original; Sobre: ambos originais). Sobre com responsáveis técnicos. Modo técnico permanente (sem seletor de modo); tema sem "Automático" (padrão Claro).
+
+## Créditos
+Ícones de engrenagem, balança, broto e documento adaptados de Lucide (lucide.dev, licença ISC). Logomarca BEEF$MART fornecida pela equipe do projeto.

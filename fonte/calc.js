@@ -1,4 +1,4 @@
-/* BEEF UFF+ — motor de cálculo (puro, sem interface).
+/* BEEF$MART — motor de cálculo (puro, sem interface).
    Reproduz a aba "Planejamento da Operação" da planilha app_suplementacao_bov_corte.xlsx
    (Prof. D. Sc. Wagner Pessanha Tamy, UFF). Arredondar só na exibição. */
 (function (root, factory) {
@@ -8,7 +8,11 @@
   'use strict';
   var ARROBA = 30;
   var NOMES_FASES = ['Recria 1 (Seca)', 'Recria 2 (Águas)', 'Recria 3 (Pré-terminação)', 'Terminação'];
-  var QUALIDADES = ['Ruim', 'Médio', 'Médio alto', 'Excelente'];
+  // Linhas da tabela de GMD (aba Suplementação-Pasto), da pior para a melhor pastagem.
+  // Na planilha: Ruim, Médio, Médio alto, Excelente. No app usam os nomes dos níveis de degradação.
+  var QUALIDADES = ['Degradação forte', 'Degradação moderada', 'Degradação leve', 'Não degradado'];
+  // Classe de degradação (0 = não degradado … 3 = forte) → linha da tabela de GMD.
+  function qualidadeDaClasse(c) { return 3 - c; }
   var ESTRATEGIAS = ['Mineral aditivado', 'Mineral proteinado', 'Proteico-energético 0,3% P.V.', 'Proteico-energético 0,5% P.V.'];
   // Categorias animais (aba Animais). "sexo" é o padrão sugerido ao escolher a categoria (null = não muda).
   var CATEGORIAS = [
@@ -59,7 +63,7 @@
       else if (+v > 100) erros.push(x[0] + ': não pode passar de 100 %.');
     });
     var soma = d + i + s;
-    if (!erros.length && Math.abs(soma - 100) > 0.05) erros.push('A soma dos três indicadores deve ser 100 % (agora: ' + (Math.round(soma * 10) / 10).toString().replace('.', ',') + ' %).');
+    if (!erros.length && Math.abs(soma - 100) > 0.05) erros.push('A soma dos três indicadores deve ser 100 % (agora: ' + soma.toFixed(2).replace('.', ',') + ' %).');
     if (erros.length) return { valido: false, erros: erros, soma: soma };
     var por = {
       solo: classeCrescente(s, 10, 20, 30, false),
@@ -248,7 +252,7 @@
   }
 
   return {
-    ARROBA: ARROBA, NOMES_FASES: NOMES_FASES, QUALIDADES: QUALIDADES, ESTRATEGIAS: ESTRATEGIAS,
+    ARROBA: ARROBA, NOMES_FASES: NOMES_FASES, QUALIDADES: QUALIDADES, qualidadeDaClasse: qualidadeDaClasse, ESTRATEGIAS: ESTRATEGIAS,
     CONSUMO_ESTRATEGIA: CONSUMO_ESTRATEGIA, CATEGORIAS: CATEGORIAS, normalizarCategoria: normalizarCategoria,
     OPCOES_DIAS: OPCOES_DIAS, faseAtiva: faseAtiva, diasFase: diasFase,
     NIVEIS_DEGRADACAO: NIVEIS_DEGRADACAO, CLASSES_QUADRO: CLASSES_QUADRO, LIMITES_DEGRADACAO: LIMITES_DEGRADACAO, classificarPasto: classificarPasto, TABELA_PASTO: TABELA_PASTO,
